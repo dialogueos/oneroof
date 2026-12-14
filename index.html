@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#123f35">
@@ -553,7 +554,7 @@ tr:last-child td{border-bottom:0}
 @media print{.preview-bar,.site-header,.site-footer,.chat-launcher,.chat-overlay,.workspace,.modal-overlay,.toast{display:none !important}.page{display:none !important}body{background:#fff}}
 </style>
 </head>
-<body class="live-host">
+<body>
 <div class="preview-bar"><strong>PRIVATE PROTOTYPE • NOT PUBLISHED • SYNTHETIC DEMO DATA ONLY</strong> · No network calls · <button type="button" onclick="openGate()">Team Workspace</button></div>
 
 <header class="site-header">
@@ -590,9 +591,9 @@ tr:last-child td{border-bottom:0}
 <main id="publicMain">
   <!-- HOME — OFFICE WALK -->
   <section class="page active" id="page-home">
-    <div class="office-walk js-office" id="officeWalk">
+    <div class="office-walk" id="officeWalk">
       <nav class="office-rail" aria-label="Office rooms">
-        <button type="button" data-room="threshold" onclick="scrollToRoom('threshold')" class="active"><span class="lbl">Front Door</span><span class="dot"></span></button>
+        <button type="button" data-room="threshold" onclick="scrollToRoom('threshold')"><span class="lbl">Front Door</span><span class="dot"></span></button>
         <button type="button" data-room="lobby" onclick="scrollToRoom('lobby')"><span class="lbl">Reception</span><span class="dot"></span></button>
         <button type="button" data-room="hallway" onclick="scrollToRoom('hallway')"><span class="lbl">Hallway</span><span class="dot"></span></button>
         <button type="button" data-room="residential" onclick="scrollToRoom('residential')"><span class="lbl">Owners' Lounge</span><span class="dot"></span></button>
@@ -605,7 +606,7 @@ tr:last-child td{border-bottom:0}
       </nav>
 
       <!-- Front Door -->
-      <section class="office-scene scene-threshold scene-seen" data-room="threshold" data-label="Front Door" style="--p: 0.000;">
+      <section class="office-scene scene-threshold" data-room="threshold" data-label="Front Door">
         <div class="threshold-sticky">
           <div class="threshold-stage scene-art" aria-hidden="true">
             <div class="facade-sky"></div>
@@ -638,14 +639,14 @@ tr:last-child td{border-bottom:0}
       </section>
 
       <!-- Lobby / Reception -->
-      <section class="office-scene scene-lobby" data-room="lobby" data-label="Reception" style="--p: 0.000;">
+      <section class="office-scene scene-lobby" data-room="lobby" data-label="Reception">
         <div class="scene-art" aria-hidden="true">
           <div class="lobby-slats"></div>
-          <div class="lobby-sun" data-depth="0.12" style="transform: translate3d(0px, -10.8px, 0px);"></div>
+          <div class="lobby-sun" data-depth="0.12"></div>
           <div class="lobby-lamp l1"></div>
           <div class="lobby-lamp l2"></div>
           <div class="lobby-desk"></div>
-          <div class="lobby-plant" data-depth="0.08" style="transform: translate3d(0px, -7.2px, 0px);"></div>
+          <div class="lobby-plant" data-depth="0.08"></div>
         </div>
         <div class="scene-tag">02 · Reception<small>Start at the front desk</small></div>
         <div class="wrap">
@@ -663,13 +664,13 @@ tr:last-child td{border-bottom:0}
       </section>
 
       <!-- Hallway / Two companies -->
-      <section class="office-scene scene-hallway" data-room="hallway" data-label="Hallway" style="--p: 0.000;">
+      <section class="office-scene scene-hallway" data-room="hallway" data-label="Hallway">
         <div class="scene-art" aria-hidden="true">
           <div class="hall-wall-l"></div>
           <div class="hall-wall-r"></div>
           <div class="hall-floor"></div>
-          <div class="hall-frame f1" data-depth="0.08" style="transform: translate3d(0px, -7.2px, 0px);"></div>
-          <div class="hall-frame f2" data-depth="0.05" style="transform: translate3d(0px, -4.5px, 0px);"></div>
+          <div class="hall-frame f1" data-depth="0.08"></div>
+          <div class="hall-frame f2" data-depth="0.05"></div>
           <div class="hall-door one"><span>ONE ROOF<br>01</span></div>
           <div class="hall-door two"><span>DIALOGUEOS<br>02</span></div>
         </div>
@@ -688,9 +689,9 @@ tr:last-child td{border-bottom:0}
       </section>
 
       <!-- Owners' Lounge / Residential -->
-      <section class="office-scene scene-residential" data-room="residential" data-label="Owners' Lounge" style="--p: 0.000;">
+      <section class="office-scene scene-residential" data-room="residential" data-label="Owners' Lounge">
         <div class="scene-art" aria-hidden="true">
-          <div class="res-window" data-depth="0.06" style="transform: translate3d(0px, -5.4px, 0px);"></div>
+          <div class="res-window" data-depth="0.06"></div>
           <div class="res-lamp"></div>
           <div class="res-desk"></div>
           <div class="res-chair"></div>
@@ -711,9 +712,9 @@ tr:last-child td{border-bottom:0}
       </section>
 
       <!-- Boardroom / Commercial-residential -->
-      <section class="office-scene scene-commercial" data-room="commercial" data-label="Boardroom" style="--p: 0.000;">
+      <section class="office-scene scene-commercial" data-room="commercial" data-label="Boardroom">
         <div class="scene-art" aria-hidden="true">
-          <div class="board-window" data-depth="0.05" style="transform: translate3d(0px, -4.5px, 0px);"><div class="board-skyline"></div></div>
+          <div class="board-window" data-depth="0.05"><div class="board-skyline"></div></div>
           <div class="board-chart"></div>
           <div class="board-table"></div>
         </div>
@@ -732,10 +733,10 @@ tr:last-child td{border-bottom:0}
       </section>
 
       <!-- Home Services Studio -->
-      <section class="office-scene scene-services" data-room="services" data-label="Home Services Studio" style="--p: 0.000;">
+      <section class="office-scene scene-services" data-room="services" data-label="Home Services Studio">
         <div class="scene-art" aria-hidden="true">
           <div class="studio-sun"></div>
-          <div class="studio-swatches" data-depth="0.06" style="transform: translate3d(0px, -5.4px, 0px);"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="studio-swatches" data-depth="0.06"><span></span><span></span><span></span><span></span><span></span><span></span></div>
           <div class="studio-bench"></div>
           <div class="studio-plant"></div>
         </div>
@@ -755,7 +756,7 @@ tr:last-child td{border-bottom:0}
       </section>
 
       <!-- Library / Blog & Guides -->
-      <section class="office-scene scene-library" data-room="library" data-label="Library" style="--p: 0.000;">
+      <section class="office-scene scene-library" data-room="library" data-label="Library">
         <div class="scene-art" aria-hidden="true">
           <div class="lib-shelves"></div>
           <div class="lib-shelf-glow"></div>
@@ -779,10 +780,10 @@ tr:last-child td{border-bottom:0}
       </section>
 
       <!-- Trust Room -->
-      <section class="office-scene scene-trust" data-room="trust" data-label="Trust Room" style="--p: 0.000;">
+      <section class="office-scene scene-trust" data-room="trust" data-label="Trust Room">
         <div class="scene-art" aria-hidden="true">
           <div class="trust-grid-wall"></div>
-          <div class="trust-ring" data-depth="0.05" style="transform: translate3d(0px, -4.5px, 0px);"></div>
+          <div class="trust-ring" data-depth="0.05"></div>
           <div class="trust-beam"></div>
         </div>
         <div class="scene-tag">08 · Trust Room<small>Safe on all ends of the deal</small></div>
@@ -800,9 +801,9 @@ tr:last-child td{border-bottom:0}
       </section>
 
       <!-- Partners' Table -->
-      <section class="office-scene scene-partners" data-room="partners" data-label="Partners' Table" style="--p: 0.000;">
+      <section class="office-scene scene-partners" data-room="partners" data-label="Partners' Table">
         <div class="scene-art" aria-hidden="true">
-          <div class="partners-map" data-depth="0.06" style="transform: translate3d(0px, -5.4px, 0px);"></div>
+          <div class="partners-map" data-depth="0.06"></div>
           <div class="partners-table"></div>
           <div class="partners-chair c1"></div>
           <div class="partners-chair c2"></div>
@@ -825,7 +826,7 @@ tr:last-child td{border-bottom:0}
       </section>
 
       <!-- Exit / Let's Talk -->
-      <section class="office-scene scene-exit" data-room="exit" data-label="Let's Talk" style="--p: 0.000;">
+      <section class="office-scene scene-exit" data-room="exit" data-label="Let's Talk">
         <div class="scene-art" aria-hidden="true">
           <div class="exit-sky"></div>
           <div class="exit-doorway"></div>
@@ -1072,7 +1073,7 @@ tr:last-child td{border-bottom:0}
             <div id="svDetail" class="footer-note" style="margin-top:9px"></div>
           </div>
         </div>
-        <div class="card" style="margin-top:12px"><h3>Private summary</h3><p>Copy this for your own notes. Nothing is sent.</p><textarea id="plannerSummary" class="copy-area" readonly="" aria-label="Private summary"></textarea><div class="card-cta"><button type="button" class="btn btn-teal btn-sm" onclick="copySummary()">Copy my private summary</button><span id="summaryCopied" class="pill-note"></span></div></div>
+        <div class="card" style="margin-top:12px"><h3>Private summary</h3><p>Copy this for your own notes. Nothing is sent.</p><textarea id="plannerSummary" class="copy-area" readonly aria-label="Private summary"></textarea><div class="card-cta"><button type="button" class="btn btn-teal btn-sm" onclick="copySummary()">Copy my private summary</button><span id="summaryCopied" class="pill-note"></span></div></div>
       </div>
 
       <div id="tool-solar" class="tool-pane hidden">
@@ -1138,19 +1139,19 @@ tr:last-child td{border-bottom:0}
 
         <div class="review-form-card">
           <!-- OWNER / SERVICES -->
-          <form class="review-pane" id="rform-owner" onsubmit="submitConnect(event,'owner')" novalidate="">
+          <form class="review-pane" id="rform-owner" onsubmit="submitConnect(event,'owner')" novalidate>
             <h3 style="font-size:16px;color:var(--forest);margin-bottom:2px">Property owner / service inquiry</h3>
             <p class="pill-note" style="margin-bottom:10px">Selling a house or building, improving, lowering costs, or just comparing options.</p>
             <div class="review-form-grid">
               <div class="field"><label for="roName">First name (optional)</label><input type="text" id="roName" maxlength="80" autocomplete="given-name"></div>
-              <div class="field"><label for="roRole">Your role *</label><select id="roRole" required=""><option value="">Select…</option><option>Owner</option><option>Authorized representative</option><option>Broker or other</option></select></div>
-              <div class="field"><label for="roType">Property type *</label><select id="roType" required=""><option value="">Select…</option><option>5-bedroom / 2-bath house (or other single-family home)</option><option>2–4 unit residential</option><option>Small multifamily (5–25 units)</option><option>Mid-size multifamily (26–40 units)</option><option>Larger / mixed-use / hotel-motel</option><option>Other property</option></select></div>
-              <div class="field"><label for="roCity">City / neighborhood *</label><input type="text" id="roCity" maxlength="120" placeholder="e.g. Cincinnati, OH" required=""></div>
+              <div class="field"><label for="roRole">Your role *</label><select id="roRole" required><option value="">Select…</option><option>Owner</option><option>Authorized representative</option><option>Broker or other</option></select></div>
+              <div class="field"><label for="roType">Property type *</label><select id="roType" required><option value="">Select…</option><option>5-bedroom / 2-bath house (or other single-family home)</option><option>2–4 unit residential</option><option>Small multifamily (5–25 units)</option><option>Mid-size multifamily (26–40 units)</option><option>Larger / mixed-use / hotel-motel</option><option>Other property</option></select></div>
+              <div class="field"><label for="roCity">City / neighborhood *</label><input type="text" id="roCity" maxlength="120" placeholder="e.g. Cincinnati, OH" required></div>
               <div class="field"><label for="roUnits">Approx. units (if applicable)</label><input type="text" id="roUnits" maxlength="40" placeholder="e.g. 12 or Not sure"></div>
-              <div class="field"><label for="roGoal">What do you want to explore? *</label><select id="roGoal" required=""><option value="">Select…</option><option>Sell as-is / explore a cash review</option><option>List with a licensed partner</option><option>Compare sell vs renovate</option><option>Lower operating costs / raise value</option><option>Hardscape / landscaping</option><option>Solar / energy</option><option>Renovation / repairs</option><option>Not sure — show me options</option></select></div>
-              <div class="field"><label for="roTimeline">Timing *</label><select id="roTimeline" required=""><option value="">Select…</option><option>As soon as possible</option><option>3–6 months</option><option>6–12 months</option><option>Just exploring</option></select></div>
-              <div class="field"><label for="roChannel">Preferred reply method *</label><select id="roChannel" required=""><option value="">Select…</option><option>Email</option><option>Phone call</option><option>Text message</option></select></div>
-              <div class="field full"><label for="roContact">Email or phone number *</label><input type="text" id="roContact" maxlength="140" placeholder="you@example.com or +1-555-010-0100" required=""></div>
+              <div class="field"><label for="roGoal">What do you want to explore? *</label><select id="roGoal" required><option value="">Select…</option><option>Sell as-is / explore a cash review</option><option>List with a licensed partner</option><option>Compare sell vs renovate</option><option>Lower operating costs / raise value</option><option>Hardscape / landscaping</option><option>Solar / energy</option><option>Renovation / repairs</option><option>Not sure — show me options</option></select></div>
+              <div class="field"><label for="roTimeline">Timing *</label><select id="roTimeline" required><option value="">Select…</option><option>As soon as possible</option><option>3–6 months</option><option>6–12 months</option><option>Just exploring</option></select></div>
+              <div class="field"><label for="roChannel">Preferred reply method *</label><select id="roChannel" required><option value="">Select…</option><option>Email</option><option>Phone call</option><option>Text message</option></select></div>
+              <div class="field full"><label for="roContact">Email or phone number *</label><input type="text" id="roContact" maxlength="140" placeholder="you@example.com or +1-555-010-0100" required></div>
               <div class="field full"><label for="roNotes">Anything important? (optional)</label><textarea id="roNotes" maxlength="600" placeholder="Condition, goals, questions…"></textarea></div>
             </div>
             <label class="consent-box"><input type="checkbox" id="roConsent"><span>I’m asking ONE ROOF to contact me by my selected method about this property inquiry.</span></label>
@@ -1159,17 +1160,17 @@ tr:last-child td{border-bottom:0}
           </form>
 
           <!-- PROVIDER / PARTNER -->
-          <form class="review-pane hidden" id="rform-provider" onsubmit="submitConnect(event,'provider')" novalidate="">
+          <form class="review-pane hidden" id="rform-provider" onsubmit="submitConnect(event,'provider')" novalidate>
             <h3 style="font-size:16px;color:var(--forest);margin-bottom:2px">Provider / partner inquiry</h3>
             <p class="pill-note" style="margin-bottom:10px">For contractors, property managers, brokerages and service companies who want qualified leads or appointment setting.</p>
             <div class="review-form-grid">
-              <div class="field"><label for="rpOrg">Company / organization *</label><input type="text" id="rpOrg" maxlength="120" required=""></div>
-              <div class="field"><label for="rpName">Your name *</label><input type="text" id="rpName" maxlength="80" autocomplete="name" required=""></div>
-              <div class="field"><label for="rpCategory">Service category *</label><select id="rpCategory" required=""><option value="">Select…</option><option>Hardscape</option><option>Landscaping</option><option>Solar / energy</option><option>Roofing / HVAC</option><option>Renovation / repairs</option><option>Property management</option><option>Brokerage / real estate</option><option>Other home service</option></select></div>
-              <div class="field"><label for="rpArea">Service area / city, state *</label><input type="text" id="rpArea" maxlength="140" placeholder="e.g. Cincinnati / Hamilton County, OH" required=""></div>
-              <div class="field"><label for="rpWant">What are you looking for? *</label><select id="rpWant" required=""><option value="">Select…</option><option>Direct leads / qualified appointments</option><option>Appointment setting services</option><option>Both leads and appointment setting</option><option>Strategic partnership</option></select></div>
-              <div class="field"><label for="rpChannel">Preferred reply method *</label><select id="rpChannel" required=""><option value="">Select…</option><option>Email</option><option>Phone call</option><option>Text message</option></select></div>
-              <div class="field full"><label for="rpContact">Work email or phone *</label><input type="text" id="rpContact" maxlength="140" placeholder="name@company.com or phone" required=""></div>
+              <div class="field"><label for="rpOrg">Company / organization *</label><input type="text" id="rpOrg" maxlength="120" required></div>
+              <div class="field"><label for="rpName">Your name *</label><input type="text" id="rpName" maxlength="80" autocomplete="name" required></div>
+              <div class="field"><label for="rpCategory">Service category *</label><select id="rpCategory" required><option value="">Select…</option><option>Hardscape</option><option>Landscaping</option><option>Solar / energy</option><option>Roofing / HVAC</option><option>Renovation / repairs</option><option>Property management</option><option>Brokerage / real estate</option><option>Other home service</option></select></div>
+              <div class="field"><label for="rpArea">Service area / city, state *</label><input type="text" id="rpArea" maxlength="140" placeholder="e.g. Cincinnati / Hamilton County, OH" required></div>
+              <div class="field"><label for="rpWant">What are you looking for? *</label><select id="rpWant" required><option value="">Select…</option><option>Direct leads / qualified appointments</option><option>Appointment setting services</option><option>Both leads and appointment setting</option><option>Strategic partnership</option></select></div>
+              <div class="field"><label for="rpChannel">Preferred reply method *</label><select id="rpChannel" required><option value="">Select…</option><option>Email</option><option>Phone call</option><option>Text message</option></select></div>
+              <div class="field full"><label for="rpContact">Work email or phone *</label><input type="text" id="rpContact" maxlength="140" placeholder="name@company.com or phone" required></div>
               <div class="field full"><label for="rpNotes">Capacity, licensing, or notes (optional)</label><textarea id="rpNotes" maxlength="600" placeholder="Team size, typical projects, coverage limits, questions…"></textarea></div>
             </div>
             <label class="consent-box"><input type="checkbox" id="rpConsent"><span>I’m asking ONE ROOF to contact me by my selected method about my provider / partner inquiry.</span></label>
@@ -1179,16 +1180,16 @@ tr:last-child td{border-bottom:0}
           </form>
 
           <!-- WORK WITH ONE ROOF / TALENT -->
-          <form class="review-pane hidden" id="rform-talent" onsubmit="submitConnect(event,'talent')" novalidate="">
+          <form class="review-pane hidden" id="rform-talent" onsubmit="submitConnect(event,'talent')" novalidate>
             <h3 style="font-size:16px;color:var(--forest);margin-bottom:2px">Work with ONE ROOF</h3>
             <p class="pill-note" style="margin-bottom:10px">Want to understand what we're building and be considered as we grow? Share your interest here — this is a talent-network expression of interest, not a job application or offer.</p>
             <div class="review-form-grid">
-              <div class="field"><label for="rtName">Your name *</label><input type="text" id="rtName" maxlength="80" autocomplete="name" required=""></div>
-              <div class="field"><label for="rtInterest">Area of interest *</label><select id="rtInterest" required=""><option value="">Select…</option><option>Appointment setter / caller</option><option>Sales support</option><option>Operations</option><option>Marketing / content</option><option>Technology / AI</option><option>Opportunity architecture / consulting</option><option>Other / not sure yet</option></select></div>
-              <div class="field"><label for="rtAvail">Availability *</label><select id="rtAvail" required=""><option value="">Select…</option><option>Full-time</option><option>Part-time</option><option>Contract / project</option><option>Just learning / exploring</option></select></div>
+              <div class="field"><label for="rtName">Your name *</label><input type="text" id="rtName" maxlength="80" autocomplete="name" required></div>
+              <div class="field"><label for="rtInterest">Area of interest *</label><select id="rtInterest" required><option value="">Select…</option><option>Appointment setter / caller</option><option>Sales support</option><option>Operations</option><option>Marketing / content</option><option>Technology / AI</option><option>Opportunity architecture / consulting</option><option>Other / not sure yet</option></select></div>
+              <div class="field"><label for="rtAvail">Availability *</label><select id="rtAvail" required><option value="">Select…</option><option>Full-time</option><option>Part-time</option><option>Contract / project</option><option>Just learning / exploring</option></select></div>
               <div class="field"><label for="rtCity">City / timezone (optional)</label><input type="text" id="rtCity" maxlength="100" placeholder="e.g. Cincinnati, OH — ET"></div>
-              <div class="field"><label for="rtChannel">Preferred reply method *</label><select id="rtChannel" required=""><option value="">Select…</option><option>Email</option><option>Phone call</option><option>Text message</option></select></div>
-              <div class="field"><label for="rtContact">Email or phone number *</label><input type="text" id="rtContact" maxlength="140" placeholder="you@example.com or +1-555-010-0100" required=""></div>
+              <div class="field"><label for="rtChannel">Preferred reply method *</label><select id="rtChannel" required><option value="">Select…</option><option>Email</option><option>Phone call</option><option>Text message</option></select></div>
+              <div class="field"><label for="rtContact">Email or phone number *</label><input type="text" id="rtContact" maxlength="140" placeholder="you@example.com or +1-555-010-0100" required></div>
               <div class="field full"><label for="rtNotes">What interests you about ONE ROOF? (optional)</label><textarea id="rtNotes" maxlength="700" placeholder="Experience, skills, what you'd like to learn…"></textarea></div>
             </div>
             <label class="consent-box"><input type="checkbox" id="rtConsent"><span>I’m asking ONE ROOF to contact me by my selected method about my interest in working with ONE ROOF.</span></label>
@@ -1198,16 +1199,16 @@ tr:last-child td{border-bottom:0}
           </form>
 
           <!-- OTHER / STRATEGIC / CONSULTING -->
-          <form class="review-pane hidden" id="rform-other" onsubmit="submitConnect(event,'other')" novalidate="">
+          <form class="review-pane hidden" id="rform-other" onsubmit="submitConnect(event,'other')" novalidate>
             <h3 style="font-size:16px;color:var(--forest);margin-bottom:2px">Other inquiry</h3>
             <p class="pill-note" style="margin-bottom:10px">Consulting, capital/strategic partner, media, or something else.</p>
             <div class="review-form-grid">
-              <div class="field"><label for="rxName">Your name *</label><input type="text" id="rxName" maxlength="80" autocomplete="name" required=""></div>
+              <div class="field"><label for="rxName">Your name *</label><input type="text" id="rxName" maxlength="80" autocomplete="name" required></div>
               <div class="field"><label for="rxOrg">Organization (optional)</label><input type="text" id="rxOrg" maxlength="120"></div>
-              <div class="field"><label for="rxType">Inquiry type *</label><select id="rxType" required=""><option value="">Select…</option><option>Opportunity architecture consulting</option><option>Capital / strategic partner</option><option>Media / speaking</option><option>Community / partnership</option><option>Other</option></select></div>
-              <div class="field"><label for="rxChannel">Preferred reply method *</label><select id="rxChannel" required=""><option value="">Select…</option><option>Email</option><option>Phone call</option><option>Text message</option></select></div>
-              <div class="field full"><label for="rxContact">Email or phone number *</label><input type="text" id="rxContact" maxlength="140" placeholder="you@example.com or +1-555-010-0100" required=""></div>
-              <div class="field full"><label for="rxNotes">How can we help? *</label><textarea id="rxNotes" maxlength="800" placeholder="Brief context — no confidential or sensitive data needed." required=""></textarea></div>
+              <div class="field"><label for="rxType">Inquiry type *</label><select id="rxType" required><option value="">Select…</option><option>Opportunity architecture consulting</option><option>Capital / strategic partner</option><option>Media / speaking</option><option>Community / partnership</option><option>Other</option></select></div>
+              <div class="field"><label for="rxChannel">Preferred reply method *</label><select id="rxChannel" required><option value="">Select…</option><option>Email</option><option>Phone call</option><option>Text message</option></select></div>
+              <div class="field full"><label for="rxContact">Email or phone number *</label><input type="text" id="rxContact" maxlength="140" placeholder="you@example.com or +1-555-010-0100" required></div>
+              <div class="field full"><label for="rxNotes">How can we help? *</label><textarea id="rxNotes" maxlength="800" placeholder="Brief context — no confidential or sensitive data needed." required></textarea></div>
             </div>
             <label class="consent-box"><input type="checkbox" id="rxConsent"><span>I’m asking ONE ROOF to contact me by my selected method about this inquiry.</span></label>
             <div class="form-error" id="rxError" role="alert"></div>
@@ -1237,7 +1238,7 @@ tr:last-child td{border-bottom:0}
         <div class="card-cta"><button type="button" class="btn btn-teal btn-sm" onclick="copyChecklist()">Copy checklist</button><button type="button" class="btn btn-ghost btn-sm" onclick="go('planner')">Compare your options in the planner</button></div>
       </div>
       <div class="review-next hidden" id="reviewNext"></div>
-      <div class="note" id="reviewPrototypeNote" style="margin-top:14px"><strong>Your request is sent to ONE ROOF and recorded for follow-up.</strong> Consent is scoped to your selected contact method and this inquiry only. No automatic marketing enrollment. Reply STOP at any time and we will not follow up again.</div>
+      <div class="note" id="reviewPrototypeNote" style="margin-top:14px"><strong>Prototype notice:</strong> this form validates and records your request in this browser only — nothing is sent over the internet, no CRM write occurs, and all data here is synthetic/demo for review. Production submission, privacy notice and consent terms require Shannon's approval before launch.</div>
     </div>
   </section>
 
@@ -1249,7 +1250,7 @@ tr:last-child td{border-bottom:0}
         <h2>One website. A web of funnels — each leading to the right next step.</h2>
         <p class="lede">Each offer has its own landing page and its own funnel manager subagent. Whether someone owns a 5-bedroom house, a 25-unit building, wants solar or hardscape, is a provider seeking qualified leads and appointment setting, wants to work with ONE ROOF, or is exploring consulting — there is a path built to welcome them and lead them to share their information.</p>
       </div>
-      <div id="funnelsDir" class="grid grid-3"><div class="funnel-card-dir"><span class="tag">Residential · Offer</span><h3>Free Property Options Review — Residential</h3><p>Selling a 5-bedroom / 2-bathroom house or another residential property? Compare sell-as-is, renovate-first, listing with a licensed partner, or staying and improving — with no pressure and no obligation.</p><div class="pill-note" style="margin-bottom:8px">Funnel manager: <code>tds-funnel-residential</code></div><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openFunnel('residential-sellers')">Open funnel page →</button><button type="button" class="btn btn-ghost btn-sm" onclick="openFunnelCta('residential-sellers')">Get my free options review</button></div></div><div class="funnel-card-dir"><span class="tag">Commercial-residential · Core band</span><h3>Small Multifamily 5–25 Units — Options &amp; Value Review</h3><p>Lower operating costs, raise value, compare sale paths or explore improvements — at building scale, with a discreet and structured conversation. No tenant records or sensitive financials needed to start.</p><div class="pill-note" style="margin-bottom:8px">Funnel manager: <code>tds-funnel-multifamily-core</code></div><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openFunnel('multifamily-core')">Open funnel page →</button><button type="button" class="btn btn-ghost btn-sm" onclick="openFunnelCta('multifamily-core')">Request my 5–25 unit review</button></div></div><div class="funnel-card-dir"><span class="tag">Commercial-residential · Stretch band</span><h3>26–40 Unit Owners — Stretch Band Review</h3><p>The stretch band gets its own attention. We separate repairs that protect value from improvements that may build it, then test the sale, hold and value-add paths against your real numbers.</p><div class="pill-note" style="margin-bottom:8px">Funnel manager: <code>tds-funnel-multifamily-stretch</code></div><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openFunnel('multifamily-stretch')">Open funnel page →</button><button type="button" class="btn btn-ghost btn-sm" onclick="openFunnelCta('multifamily-stretch')">Request my stretch-band review</button></div></div><div class="funnel-card-dir"><span class="tag">Commercial-residential · By conversation</span><h3>Larger, Mixed-Use &amp; Hotel-Motel — Founder Review</h3><p>Larger commercial-residential, mixed-use and independent hotel/motel properties don't fit a checklist. Tell us what you're weighing and we'll arrange a discreet, structured review.</p><div class="pill-note" style="margin-bottom:8px">Funnel manager: <code>tds-funnel-larger-commercial</code></div><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openFunnel('larger-commercial')">Open funnel page →</button><button type="button" class="btn btn-ghost btn-sm" onclick="openFunnelCta('larger-commercial')">Request a founder review</button></div></div><div class="funnel-card-dir"><span class="tag">Home services · Solar &amp; energy</span><h3>Solar Payback Review — Estimates First</h3><p>Use a simple payback worksheet to test cost, savings and 25-year net on your own assumptions — then talk it through only if solar genuinely fits.</p><div class="pill-note" style="margin-bottom:8px">Funnel manager: <code>tds-funnel-solar</code></div><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openFunnel('solar')">Open funnel page →</button><button type="button" class="btn btn-ghost btn-sm" onclick="openFunnelCta('solar')">Ask about solar options</button></div></div><div class="funnel-card-dir"><span class="tag">Home services · Hardscape &amp; landscaping</span><h3>Hardscape &amp; Landscaping — Bid Compare &amp; Provider Match</h3><p>Patios, drives, retaining walls, planting and outdoor upgrades. Compare quotes apples-to-apples and only talk to a verified, capable provider when capacity and terms fit.</p><div class="pill-note" style="margin-bottom:8px">Funnel manager: <code>tds-funnel-hardscape</code></div><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openFunnel('hardscape')">Open funnel page →</button><button type="button" class="btn btn-ghost btn-sm" onclick="openFunnelCta('hardscape')">Get help comparing bids</button></div></div><div class="funnel-card-dir"><span class="tag">Home services · Renovation &amp; repairs</span><h3>Repair, Refresh or Reposition — Renovation Review</h3><p>Not every improvement needs to happen before a sale, and not every stay-and-improve decision is about resale. Separate protective repairs from upgrades, then compare the paths.</p><div class="pill-note" style="margin-bottom:8px">Funnel manager: <code>tds-funnel-renovation</code></div><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openFunnel('renovation')">Open funnel page →</button><button type="button" class="btn btn-ghost btn-sm" onclick="openFunnelCta('renovation')">Request a renovation review</button></div></div><div class="funnel-card-dir"><span class="tag">Undecided · Explore first</span><h3>Not Sure Yet? Start with One Useful Conversation</h3><p>Not ready to sell, list or renovate? That's a perfectly good place to begin. Pick one useful next step — or leave with your questions answered and no follow-up.</p><div class="pill-note" style="margin-bottom:8px">Funnel manager: <code>tds-funnel-undecided</code></div><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openFunnel('undecided')">Open funnel page →</button><button type="button" class="btn btn-ghost btn-sm" onclick="openFunnelCta('undecided')">Talk it through with us</button></div></div><div class="funnel-card-dir"><span class="tag">Providers &amp; partners · B2B offer</span><h3>For Providers: Qualified Appointments &amp; Appointment Setting</h3><p>ONE ROOF qualifies owner opportunities, confirms permission, and routes appointments to a vetted partner who can serve the work. We do not scatter one owner's details across providers or promise volume before terms.</p><div class="pill-note" style="margin-bottom:8px">Funnel manager: <code>tds-funnel-provider-partners</code></div><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openFunnel('provider-partners')">Open funnel page →</button><button type="button" class="btn btn-ghost btn-sm" onclick="openFunnelCta('provider-partners')">Apply as a provider / partner</button></div></div><div class="funnel-card-dir"><span class="tag">Talent · Work with us</span><h3>Work with ONE ROOF — Learn the Value, Join the Talent Network</h3><p>We're building a training-first sales and operating system: listen first, tell the truth, document the work, earn trust on all ends of the deal. Share your interest to join our talent network and understand what we're building.</p><div class="pill-note" style="margin-bottom:8px">Funnel manager: <code>tds-funnel-talent</code></div><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openFunnel('talent')">Open funnel page →</button><button type="button" class="btn btn-ghost btn-sm" onclick="openFunnelCta('talent')">Join the talent network</button></div></div><div class="funnel-card-dir"><span class="tag">Consulting &amp; partnerships · Other inquiries</span><h3>Opportunity Architecture &amp; Strategic Partnerships</h3><p>TaylorD Solutions is an opportunity-architecting company — business consulting wrapped around building and scaling from an idea. Consulting, capital or strategic partnership, media and other inquiries start here.</p><div class="pill-note" style="margin-bottom:8px">Funnel manager: <code>tds-funnel-consulting</code></div><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openFunnel('other-inquiries')">Open funnel page →</button><button type="button" class="btn btn-ghost btn-sm" onclick="openFunnelCta('other-inquiries')">Start a consulting / partner inquiry</button></div></div></div>
+      <div id="funnelsDir" class="grid grid-3"></div>
       <div class="note" style="margin-top:14px">Every funnel page uses the same consent-first Get Started intake, STOP suppression and dry-run receipts — no live outreach or publication without Shannon's written approval.</div>
     </div>
   </section>
@@ -1270,8 +1271,8 @@ tr:last-child td{border-bottom:0}
       <div class="blog-tools">
         <input type="search" id="blogSearch" class="blog-search" placeholder="Search guides — solar, 25 units, selling a house, hardscape…" oninput="renderBlog()" aria-label="Search guides">
       </div>
-      <div class="blog-cats" id="blogCats" role="tablist" aria-label="Guide categories"><button type="button" role="tab" aria-selected="true" class="blog-chip active" onclick="blogFilter(&quot;All&quot;)">All</button><button type="button" role="tab" aria-selected="false" class="blog-chip" onclick="blogFilter(&quot;Residential&quot;)">Residential</button><button type="button" role="tab" aria-selected="false" class="blog-chip" onclick="blogFilter(&quot;Commercial-residential&quot;)">Commercial-residential</button><button type="button" role="tab" aria-selected="false" class="blog-chip" onclick="blogFilter(&quot;Home services&quot;)">Home services</button><button type="button" role="tab" aria-selected="false" class="blog-chip" onclick="blogFilter(&quot;Process &amp; trust&quot;)">Process &amp; trust</button><button type="button" role="tab" aria-selected="false" class="blog-chip" onclick="blogFilter(&quot;For partners&quot;)">For partners</button></div>
-      <div class="blog-grid" id="blogGrid"><article class="blog-card"><span class="tag">Residential</span><h3>Selling a 5-bedroom house? You have more options than you think</h3><p>Sell as-is, make a few repairs, list with a licensed partner, or stay and improve. Start with what you actually want — not what a funnel pushes you toward.</p><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openArticle('sell-house')">Read guide</button><button type="button" class="btn btn-ghost btn-sm" onclick="articleCta('chat:sell:house')">Talk about my house</button></div></article><article class="blog-card"><span class="tag">Commercial-residential</span><h3>What a 25-unit building can learn from a single-family home</h3><p>Lowering costs and raising value are not just residential ideas. A 25-unit building can benefit from the same perks — at a larger scale.</p><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openArticle('twenty-five-units')">Read guide</button><button type="button" class="btn btn-ghost btn-sm" onclick="articleCta('chat:commercial:small')">Talk about my 5–25 unit property</button></div></article><article class="blog-card"><span class="tag">Commercial-residential</span><h3>5–25 units vs 26–40 units: why the conversation changes</h3><p>The same property type can behave differently as it scales. Here is what changes between the core band and the stretch band.</p><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openArticle('5-to-40-units')">Read guide</button><button type="button" class="btn btn-ghost btn-sm" onclick="articleCta('chat:commercial:small')">Talk about my property</button></div></article><article class="blog-card"><span class="tag">Commercial-residential</span><h3>Lowering operating costs without guessing</h3><p>A practical way to look at expenses, energy and improvements before committing capital or changing course.</p><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openArticle('operating-costs')">Read guide</button><button type="button" class="btn btn-ghost btn-sm" onclick="articleCta('chat:stay')">Explore lower-cost options</button></div></article><article class="blog-card"><span class="tag">Commercial-residential</span><h3>Mixed-use or hotel-motel property? Start with a conversation, not a pitch</h3><p>Larger, mixed-use and hospitality properties need a tailored review — and a discreet, structured first conversation.</p><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openArticle('mixed-use-hotel')">Read guide</button><button type="button" class="btn btn-ghost btn-sm" onclick="articleCta('chat:commercial:larger')">Start a commercial conversation</button></div></article><article class="blog-card"><span class="tag">Residential</span><h3>Sell as-is or renovate first? Run the numbers before you decide</h3><p>A simple side-by-side estimate can stop you from spending money that never comes back — or leaving value on the table.</p><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openArticle('sell-vs-renovate')">Read guide</button><button type="button" class="btn btn-ghost btn-sm" onclick="articleCta('planner:sell')">Open sell-vs-renovate planner</button></div></article><article class="blog-card"><span class="tag">Home services</span><h3>Solar payback in plain English: when the math works — and when it doesn't</h3><p>Simple payback is system cost divided by annual savings. Here is how to read it honestly before talking to anyone.</p><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openArticle('solar-payback')">Read guide</button><button type="button" class="btn btn-ghost btn-sm" onclick="articleCta('planner:solar')">Run solar payback worksheet</button></div></article><article class="blog-card"><span class="tag">Home services</span><h3>Hardscape bids: compare scope, not just price</h3><p>A lower number means little if it leaves out drainage, base prep or cleanup. Here is a practical way to compare bids.</p><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openArticle('hardscape-bids')">Read guide</button><button type="button" class="btn btn-ghost btn-sm" onclick="articleCta('planner:hardscape')">Compare hardscape bids</button></div></article><article class="blog-card"><span class="tag">Home services</span><h3>Landscaping and curb appeal: a practical starting point</h3><p>Think outcome first: easier maintenance, better sale presentation, or simply enjoying the space again.</p><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openArticle('landscaping-curb-appeal')">Read guide</button><button type="button" class="btn btn-ghost btn-sm" onclick="articleCta('chat:stay:hardscape')">Explore a landscaping need</button></div></article><article class="blog-card"><span class="tag">Residential</span><h3>Repair, refresh or reposition? A simple way to choose</h3><p>Not every improvement needs to be done before a sale — and not every stay-and-improve decision is about resale value.</p><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openArticle('improvement-or-sale')">Read guide</button><button type="button" class="btn btn-ghost btn-sm" onclick="articleCta('planner:sell')">Compare sell vs renovate</button></div></article><article class="blog-card"><span class="tag">Commercial-residential</span><h3>Five questions to ask before selling a small apartment building</h3><p>Even before you talk to anyone, these five areas help you understand what kind of opportunity you actually have.</p><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openArticle('first-questions-apartment')">Read guide</button><button type="button" class="btn btn-ghost btn-sm" onclick="articleCta('chat:commercial:small')">Talk about my building</button></div></article><article class="blog-card"><span class="tag">Process &amp; trust</span><h3>What “opportunity architect” means for a property owner</h3><p>ONE ROOF is built to listen first, map the real options, and help you take the next step — not to force a transaction.</p><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openArticle('opportunity-architect')">Read guide</button><button type="button" class="btn btn-ghost btn-sm" onclick="articleCta('go:how')">How we work</button></div></article><article class="blog-card"><span class="tag">Process &amp; trust</span><h3>Why ONE ROOF can bring in a licensed partner — and still be on your side</h3><p>ONE ROOF does not pretend to be a broker or contractor. Here is how partners fit in and what stays our responsibility.</p><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openArticle('licensed-partner')">Read guide</button><button type="button" class="btn btn-ghost btn-sm" onclick="articleCta('go:trust')">Read Trust &amp; Safety</button></div></article><article class="blog-card"><span class="tag">Process &amp; trust</span><h3>How we keep your information safe — and why consent starts unchecked</h3><p>No automatic marketing enrollment, no surprise handoffs, and STOP means STOP. Here is how we handle your details.</p><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openArticle('consent-privacy')">Read guide</button><button type="button" class="btn btn-ghost btn-sm" onclick="articleCta('go:trust')">Read Trust &amp; Safety</button></div></article><article class="blog-card"><span class="tag">Process &amp; trust</span><h3>Undecided? That is a valid place to start</h3><p>You do not need a plan before the conversation. One useful next step is a perfectly good outcome.</p><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openArticle('undecided')">Read guide</button><button type="button" class="btn btn-ghost btn-sm" onclick="articleCta('chat:undecided')">Talk it through</button></div></article><article class="blog-card"><span class="tag">For partners</span><h3>For providers: what a qualified ONE ROOF appointment looks like</h3><p>We do not send unqualified traffic or scatter one owner's information across providers. Here is what a handoff requires.</p><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="openArticle('provider-appointments')">Read guide</button><button type="button" class="btn btn-ghost btn-sm" onclick="articleCta('chat:partner')">Start a partner conversation</button></div></article></div>
+      <div class="blog-cats" id="blogCats" role="tablist" aria-label="Guide categories"></div>
+      <div class="blog-grid" id="blogGrid"></div>
       <div class="note" style="margin-top:14px"><strong>Guides are educational only — not legal, tax, financial or valuation advice.</strong> Estimates and calculations are illustrations, not offers or guarantees. Service and market availability depend on verified provider capacity and approvals. <button type="button" class="btn btn-solid btn-sm" style="margin-left:6px" onclick="openChat('undecided')">Talk it through with the guide</button> <button type="button" class="btn btn-ghost btn-sm" style="margin-left:6px" onclick="go('review')">Get started — owners, providers, talent &amp; partners</button></div>
     </div>
   </section>
@@ -1376,7 +1377,7 @@ tr:last-child td{border-bottom:0}
       <button type="button" onclick="go('contact')">Contact</button>
       <button type="button" class="team-link" onclick="openGate()">Team Workspace</button>
     </div>
-    <div id="siteFooterNote">ONE ROOF — One property. One conversation. The right next step. ONE ROOF is its own company; DialogueOS is a separate company. Not legal, tax, financial or valuation advice; ONE ROOF is not a licensed broker or contractor. Launch preview — copy, services and availability are subject to verification and approval.</div>
+    <div id="siteFooterNote">Private prototype — not published. Draft copy pending Shannon's approval. Synthetic demo data only; not a live service or offer. ONE ROOF is its own company; DialogueOS is a separate company. No legal, tax, financial or valuation advice; ONE ROOF is not a licensed broker or contractor.</div>
   </div>
 </footer>
 
@@ -1405,7 +1406,7 @@ tr:last-child td{border-bottom:0}
       <input type="text" id="chatInput" placeholder="Type your answer…" autocomplete="off" aria-label="Type your answer">
       <button type="submit">Send</button>
     </form>
-    <div class="chat-disclaimer" id="chatDisclaimer">You're chatting with ONE ROOF's AI assistant. This guide keeps answers on your device — to send a request to ONE ROOF, use the Get Started page.</div>
+    <div class="chat-disclaimer" id="chatDisclaimer">You're chatting with ONE ROOF's AI assistant. You can ask for a person at any time. This local prototype stores nothing outside your browser and sends nothing.</div>
   </div>
 </div>
 
@@ -1462,7 +1463,7 @@ tr:last-child td{border-bottom:0}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- Netlify Forms static detection (used only on live hosted deployment; local file makes zero network calls) -->
-<form name="lead-capture" data-netlify="true" netlify-honeypot="bot-field" hidden="">
+<form name="lead-capture" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input type="hidden" name="form-name" value="lead-capture">
   <input name="bot-field">
   <input name="lead_type">
@@ -3534,6 +3535,5 @@ function openFunnelCta(id) {
   save();
 })();
 </script>
-
-
-</body></html>
+</body>
+</html>
