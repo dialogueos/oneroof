@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#123f35">
 <meta name="description" content="ONE ROOF helps property owners — from a 5-bedroom house to a 25-unit building — sort out sell, improve or stay options clearly. Home services with a commercial-residential specialty, all under one roof.">
-<meta property="og:title" content="ONE ROOF — One property. One conversation. The right next step.">
-<meta property="og:description" content="Property options for homeowners, small apartment building owners and commercial-residential properties. Home services, guides, planner and a no-pressure guide.">
+<meta property="og:title" content="ONE ROOF — One property. More possibilities. The right next step.">
+<meta property="og:description" content="ONE ROOF — an opportunity engine by TaylorD Solutions LLC. Property options for homeowners, small apartment building owners and commercial-residential properties, plus home services, guides, planner and a no-pressure guide.">
 <meta property="og:type" content="website">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,7 +15,7 @@
 <style>
 :root{
   --ink:#12211d; --muted:#52635d; --line:#dbe3df; --bg:#f4f2ed; --card:#ffffff; --cream:#fbf9f5;
-  --forest:#123f35; --forest-2:#0e332b; --teal:#0f766e; --teal-soft:#e6f4f1; --gold:#b7791f; --gold-soft:#fdf3e1;
+  --forest:#0f1c2e; --forest-2:#0a1422; --teal:#0e7490; --teal-soft:#e6f4f1; --gold:#c8933f; --gold-soft:#fdf3e1;
   --danger:#b42318; --danger-soft:#fef3f2; --ok:#166534; --ok-soft:#ecfdf3; --shadow:0 10px 30px rgba(18,33,29,.08);
   --radius:18px; --safe:env(safe-area-inset-bottom, 0px);
 }
@@ -33,9 +33,8 @@ a{color:var(--teal)}
 .site-header{background:var(--forest);color:#fff;position:relative;z-index:10}
 .site-header .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 8px;max-width:1120px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand-mark{width:38px;height:38px;flex:0 0 38px;border-radius:10px;background:#fff;color:var(--forest);display:grid;place-items:center;font-weight:900;font-size:13px;letter-spacing:.5px;border:2px solid #d9b46a}
-.brand-name{font-weight:900;font-size:17px;letter-spacing:1.2px;line-height:1.1;white-space:nowrap}
-.brand-sub{font-size:10.5px;color:#cfe3dc;letter-spacing:.4px;margin-top:2px;line-height:1.2}
+.brand-logo{height:46px;width:auto;max-width:270px;display:block;flex:0 0 auto;object-fit:contain}
+@media (max-width:640px){.brand-logo{height:36px;max-width:205px}}
 .header-actions{display:flex;gap:8px;align-items:center}
 .btn-chip{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;min-height:38px;white-space:nowrap}
 .btn-chip:hover{background:rgba(255,255,255,.2)}
@@ -47,7 +46,7 @@ a{color:var(--teal)}
 .nav-btn.active:hover{color:var(--forest)}
 .page{display:none}
 .page.active{display:block}
-.hero{background:linear-gradient(160deg,#0e332b 0%,#123f35 55%,#1b5649 100%);color:#fff;padding:34px 0 38px;position:relative;overflow:hidden}
+.hero{background:linear-gradient(160deg,#0a1422 0%,#0f1c2e 55%,#1b2c44 100%);color:#fff;padding:34px 0 38px;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none}
 .hero:before{content:"";position:absolute;right:-40px;bottom:-150px;width:280px;height:280px;border:1px solid rgba(255,255,255,.1);border-radius:50%;pointer-events:none}
 .kicker{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#e8c98a;border:1px solid rgba(232,201,138,.45);padding:5px 10px;border-radius:999px;margin-bottom:12px}
@@ -560,11 +559,7 @@ tr:last-child td{border-bottom:0}
 <header class="site-header">
   <div class="top">
     <div class="brand">
-      <div class="brand-mark" aria-hidden="true">1R</div>
-      <div>
-        <div class="brand-name">ONE ROOF</div>
-        <div class="brand-sub">Property options · all under one roof</div>
-      </div>
+      <img class="brand-logo" src="one-roof-logo.png" alt="ONE ROOF — An Opportunity Engine by TaylorD Solutions LLC">
     </div>
     <div class="header-actions">
       <button type="button" class="btn-chip" onclick="openChat()">Talk to the guide</button>
@@ -626,7 +621,7 @@ tr:last-child td{border-bottom:0}
             <div class="office-copy threshold-copy reveal">
               <div class="scene-kicker">ONE ROOF</div>
               <h1>Step inside.</h1>
-              <p>One property. One conversation. The right next step.</p>
+              <p>One property. More possibilities. The right next step.</p>
               <div class="office-cta">
                 <button type="button" class="btn btn-primary" onclick="openChat()">Start with your property →</button>
                 <button type="button" class="btn btn-outline" onclick="scrollToRoom('lobby')">Walk into the office</button>
@@ -671,17 +666,17 @@ tr:last-child td{border-bottom:0}
           <div class="hall-floor"></div>
           <div class="hall-frame f1" data-depth="0.08"></div>
           <div class="hall-frame f2" data-depth="0.05"></div>
-          <div class="hall-door one"><span>ONE ROOF<br>01</span></div>
-          <div class="hall-door two"><span>DIALOGUEOS<br>02</span></div>
+          <div class="hall-door one"><span>RESIDENTIAL<br>01</span></div>
+          <div class="hall-door two"><span>COMMERCIAL<br>02</span></div>
         </div>
-        <div class="scene-tag">03 · Hallway<small>Two companies. One standard.</small></div>
+        <div class="scene-tag">03 · Hallway<small>Every property path, one standard.</small></div>
         <div class="wrap">
           <div class="office-copy reveal">
             <div class="scene-kicker">Hallway</div>
-            <h2>Two companies. One standard.</h2>
-            <p>ONE ROOF is its own company. DialogueOS is a separate company — each built to stand on its own.</p>
+            <h2>One roof. Every property path.</h2>
+            <p>Homes, small multifamily, commercial-residential and home services — all under one roof.</p>
             <div class="office-cta">
-              <button type="button" class="btn btn-primary" onclick="go('how')">How we're built</button>
+              <button type="button" class="btn btn-primary" onclick="go('how')">How we work</button>
               <button type="button" class="btn btn-outline" onclick="go('trust')">Trust &amp; Safety</button>
             </div>
           </div>
@@ -944,7 +939,7 @@ tr:last-child td{border-bottom:0}
           <div class="step"><h3>Choose your next step</h3><p>Book an appointment, ask for a callback, or just take away your answers. Nothing is promised or shared without your say-so.</p></div>
           <div class="step"><h3>We follow through — with the right people</h3><p>Depending on what fits, ONE ROOF may pursue the opportunity itself, work with a licensed partner, or hand a qualified appointment to a vetted provider. We always tell you who is doing what before anything happens.</p></div>
         </div>
-        <p class="footer-note" style="margin-top:10px">ONE ROOF is its own company. DialogueOS is a separate company; they support each other as proof of concept and each operates independently. <button type="button" class="btn btn-ghost btn-sm" style="margin-left:6px" onclick="openChat()">Start the conversation</button></p>
+        <p class="footer-note" style="margin-top:10px">ONE ROOF is an independent property company — one property, more possibilities. <button type="button" class="btn btn-ghost btn-sm" style="margin-left:6px" onclick="openChat()">Start the conversation</button></p>
       </div>
     </section>
 
@@ -1287,7 +1282,7 @@ tr:last-child td{border-bottom:0}
       </div>
       <div class="grid grid-2">
         <div class="card"><h3>ONE ROOF is its own company</h3><p>ONE ROOF is a customer-facing property business with its own identity, customers, data and future. It is built to stand on its own — and to be inheritable: the operating system, records and runbooks travel with the business.</p></div>
-        <div class="card"><h3>DialogueOS is a separate company</h3><p>DialogueOS is an independent, CRM-neutral, industry-neutral sales operating system. ONE ROOF and DialogueOS support each other as proof of concept, but each operates independently and can go its own separate way at any time. They do not share customer data.</p></div>
+        <div class="card"><h3>Built to be inheritable</h3><p>ONE ROOF is built so its website, records and operating engine travel with the business — documented, exportable and runnable by a successor operator, not locked to one person.</p></div>
         <div class="card"><h3>Who you'll work with</h3><p><strong>Shannon Taylor</strong> — founder, opportunity architect, sales and negotiation lead. <strong>Robin</strong> — digital, product and technical build. An AI operating team supports research, drafting and records. We do not invent staff, partners or results.</p></div>
         <div class="card"><h3>How ONE ROOF may be paid</h3><p>Depending on what fits, ONE ROOF may pursue a property opportunity itself (where permitted), work with a licensed partner, or hand a qualified appointment to a vetted provider for an agreed fee. We disclose who is doing what and how ONE ROOF may be paid before you agree to anything. No hidden fees.</p></div>
       </div>
@@ -1309,7 +1304,7 @@ tr:last-child td{border-bottom:0}
         <div class="card"><h3>Your information</h3><ul class="list-check"><li>We ask only for what's needed to understand your property inquiry.</li><li>No automatic marketing enrollment. No selling your data. No sharing with multiple providers without your permission.</li><li>The guide chat keeps answers in your browser. When you submit the Get Started form, your request is sent to ONE ROOF using your selected method. <em>Full privacy notice and terms will be posted as the site develops.</em></li></ul></div>
         <div class="card"><h3>Plain dealing</h3><ul class="list-check"><li>No fake urgency, fake testimonials or guaranteed outcomes.</li><li>Calculators are estimates only — not appraisals, offers or advice.</li><li>If we can't help or it isn't a fit, we'll say so and close politely.</li><li>Questions or a concern? Ask for a person in the chat — a human follow-up request is recorded in the Team Workspace.</li></ul></div>
       </div>
-      <div class="note" style="margin-top:12px"><strong>One ROOF. Two companies.</strong> ONE ROOF and DialogueOS are separate companies. They help each other as proof of concept, but your ONE ROOF information is not shared with DialogueOS or any other company.</div>
+      <div class="note" style="margin-top:12px"><strong>One standard.</strong> ONE ROOF does not sell or share your information with other companies without your permission. Your inquiry stays with ONE ROOF.</div>
     </div>
   </section>
 
@@ -1363,7 +1358,7 @@ tr:last-child td{border-bottom:0}
 
 <footer class="site-footer">
   <div class="wrap">
-    <div><span class="footer-brand">ONE ROOF</span> — One property. One conversation. The right next step.</div>
+    <div><span class="footer-brand">ONE ROOF</span> — One property. More possibilities. The right next step. An opportunity engine by TaylorD Solutions LLC.</div>
     <div class="footer-links">
       <button type="button" onclick="go('home')">Home</button>
       <button type="button" onclick="go('review')">Get started — owners, providers, talent &amp; partners</button>
@@ -1377,7 +1372,7 @@ tr:last-child td{border-bottom:0}
       <button type="button" onclick="go('contact')">Contact</button>
       <button type="button" class="team-link" onclick="openGate()">Team Workspace</button>
     </div>
-    <div id="siteFooterNote">Private prototype — not published. Draft copy pending Shannon's approval. Synthetic demo data only; not a live service or offer. ONE ROOF is its own company; DialogueOS is a separate company. No legal, tax, financial or valuation advice; ONE ROOF is not a licensed broker or contractor.</div>
+    <div id="siteFooterNote">ONE ROOF — One property. More possibilities. An opportunity engine by TaylorD Solutions LLC. No legal, tax, financial or valuation advice; ONE ROOF is not a licensed broker or contractor.</div>
   </div>
 </footer>
 
@@ -2258,7 +2253,6 @@ function wsCommand() {
   const decisions = [
     ['FD-105', 'ONE ROOF fee model / Terra Nova next step', 'Pending — Shannon'],
     ['DEF-001', 'Ohio outreach launch packet approval', 'Pending — Shannon'],
-    ['FD-103', 'DialogueOS repo / staging access', 'Pending — Shannon'],
     ['FD-101', 'Homeowner opener truthfulness hold', 'Pending — Shannon'],
     ['FD-106', 'Recruiting / hiring gates', 'Pending — Shannon'],
     ['FD-107', 'Go-live approvals (publish, live AI, CRM writes)', 'Blocked — approval boundary']
@@ -2518,13 +2512,13 @@ function wsSops() {
     ['SOP-005', 'Founder Operating Playbook & Weekly Rhythm', '00 Executive Command Center', 'v1.0', 'Stage gates, decision batching, scoreboard based on real collected numbers, 72-hour starter plan.'],
     ['SOP-006', 'Outbound & Email Readiness Checklist', '00 + TDS-001', 'v1.0', 'TaylorD only — excludes employer/client systems, data and credentials; authorization packet, compliance, deliverability.'],
     ['SOP-007', 'Mobile Deliverable Standard', '00 Executive Command Center', 'v1.0', 'iPhone-usable with no app download; 390×844 zero overflow; touch targets; offline; private reachable copy; never public internal material.'],
-    ['SOP-008', 'PropStream Daily Dialing & Agent Onboarding', 'OR-003 / DOS-001', 'v1.0', 'Verify current PropStream terms/limit; Ohio lane 5–15 units; manual dial only; exact approved opener; STOP suppression; log every call; certified agents only.']
+    ['SOP-008', 'PropStream Daily Dialing & Agent Onboarding', 'OR-003', 'v1.0', 'Verify current PropStream terms/limit; Ohio lane 5–15 units; manual dial only; exact approved opener; STOP suppression; log every call; certified agents only.']
   ];
   return '<section class="ws-section"><h2>SOPs &amp; People</h2><div class="sub">Executable SOP library, training status, approval matrix and standalone transfer runbook. Versioned records — do not erase history.</div>' +
     '<div class="ws-card"><h3>SOP library</h3>' + sops.map(s => '<details class="sop-item"><summary><span>' + s[0] + ' · ' + esc(s[1]) + '</span><span class="badge grey">' + s[3] + ' · ' + esc(s[2]) + '</span></summary><div class="sop-body">' + esc(s[4]) + '<div class="pill-note">Executable link: daily checklist in Command Center · source file: 07 Company Knowledge Base/Standard Operating Procedures/</div></div></details>').join('') + '</div>' +
     '<div class="ws-grid ws-grid-2" style="margin-top:10px">' +
       '<div class="ws-card"><h3>Onboarding &amp; certification</h3>' +
-        '<div class="record-card"><div class="rc-top"><span class="rc-title">DialogueOS Agent Onboarding Cockpit v1</span><span class="badge ok">Built · local</span></div><div class="rc-meta">12 steps · exact approved Ohio opener hash · shared 150-dial counter (verify current limit) · branch quiz · compliance gate · Roleplay 001 + STOP drill · mobile 390×844 verified. Offline prototype only.</div></div>' +
+        '<div class="record-card"><div class="rc-top"><span class="rc-title">ONE ROOF Agent Onboarding Cockpit v1</span><span class="badge ok">Built · local</span></div><div class="rc-meta">12 steps · exact approved Ohio opener hash · shared 150-dial counter (verify current limit) · branch quiz · compliance gate · Roleplay 001 + STOP drill · mobile 390×844 verified. Offline prototype only.</div></div>' +
         '<div class="record-card"><div class="rc-top"><span class="rc-title">Fictional Roleplay 001 + STOP drill</span><span class="badge warn">Not scored yet</span></div><div class="rc-meta">Pending: Shannon/Robin run and score 5 dimensions 0–4 (opening, listening, qualification, accurate handoff, judgment) /20. No live prospect work until certified + approved.</div></div>' +
         '<div class="record-card"><div class="rc-top"><span class="rc-title">Hiring gates — FD-106</span><span class="badge warn">Pending</span></div><div class="rc-meta">No job post, hire, pay promise or candidate production work until location, classification, hours, real pay and incentives are approved in writing.</div></div>' +
       '</div>' +
@@ -2539,7 +2533,7 @@ function wsSops() {
     '<div class="ws-card" style="margin-top:10px"><h3>Standalone runbook — inherit or transfer the business</h3><ul class="list-check">' +
       '<li><strong>Data:</strong> all state is in this browser\'s localStorage (key <code>' + LS_KEY + '</code>); export JSON/CSV from Reports &amp; Data before any handoff.</li>' +
       '<li><strong>Run:</strong> open <code>index.html</code> in a browser — no server, build step, paid tool, CDN or network connection required for this local prototype.</li>' +
-      '<li><strong>Separate from DialogueOS:</strong> ONE ROOF owns its domain logic, data, branding and runbooks. Any reusable methodology layer sits behind clean boundaries; removing any DialogueOS adapter leaves all ONE ROOF flows working via manual/scripted fallback.</li>' +
+      '<li><strong>Standalone by design:</strong> ONE ROOF owns its domain logic, data, branding and runbooks. Every ONE ROOF flow works through the local/manual fallback with no external dependency.</li>' +
       '<li><strong>Before any live use:</strong> obtain Shannon\'s written approvals (publication, live AI/calendar/HubSpot, partner referral fees, privacy/terms, domain oneroof.co, hosting) and counsel review where required.</li>' +
       '<li><strong>Backup:</strong> export JSON after each meaningful session; store with the operating record and checkpoint; never store credentials or real owner data in this demo.</li></ul></div>' +
     '</section>';
@@ -2765,7 +2759,7 @@ const BLOG_POSTS = [
       "TaylorD Solutions is an opportunity-architecting company: business consulting wrapped around building and scaling from an idea. ONE ROOF is its property business — applying that same discipline to one property, one conversation and one agreed next step.",
       "In practice that means we start with what you actually want and what is real about the property. We separate facts from assumptions, explain the trade-offs and look at more than one path when it makes sense.",
       "You may want to sell as-is, list with a licensed partner, improve and stay, lower costs, or simply understand your options. All of those are valid starting points. If it is not a fit, we close politely.",
-      "ONE ROOF is its own company. DialogueOS is a separate company that supports sales methodology and operating systems; they use each other as proof of concept while operating independently, and your ONE ROOF information is not shared with DialogueOS."
+      "ONE ROOF is an independent property company with its own team, data and standards. Your ONE ROOF information is not sold or shared with other companies without your permission."
     ],
     cta: [{ label: "How we work", action: "go:how" }, { label: "Start a conversation", action: "chat" }]
   },
@@ -3502,13 +3496,13 @@ function openFunnelCta(id) {
   if (!isLocal && !/[?&]team=1/.test(location.search)) document.body.classList.add('live-host');
   if (!isLocal) {
     const fn = document.getElementById('siteFooterNote');
-    if (fn) fn.innerHTML = 'ONE ROOF — One property. One conversation. The right next step. ONE ROOF is its own company; DialogueOS is a separate company. Not legal, tax, financial or valuation advice; ONE ROOF is not a licensed broker or contractor. Site launch preview — copy, services and availability are subject to verification and approval.';
+    if (fn) fn.innerHTML = 'ONE ROOF — One property. More possibilities. An opportunity engine by TaylorD Solutions LLC. Not legal, tax, financial or valuation advice; ONE ROOF is not a licensed broker or contractor. Site launch preview — copy, services and availability are subject to verification and approval.';
     const rn = document.getElementById('reviewPrototypeNote');
     if (rn) rn.innerHTML = '<strong>Your request is sent to ONE ROOF and recorded for follow-up.</strong> Consent is scoped to your selected contact method and this inquiry only. No automatic marketing enrollment. Reply STOP at any time and we will not follow up again.';
     const cd = document.getElementById('chatDisclaimer');
     if (cd) cd.textContent = 'You\'re chatting with ONE ROOF\'s AI assistant. This guide keeps answers on your device — to send a request to ONE ROOF, use the Get Started page.';
     const ft = document.getElementById('siteFooterNote');
-    if (ft) ft.innerHTML = 'ONE ROOF — One property. One conversation. The right next step. ONE ROOF is its own company; DialogueOS is a separate company. Not legal, tax, financial or valuation advice; ONE ROOF is not a licensed broker or contractor. Launch preview — copy, services and availability are subject to verification and approval.';
+    if (ft) ft.innerHTML = 'ONE ROOF — One property. More possibilities. An opportunity engine by TaylorD Solutions LLC. Not legal, tax, financial or valuation advice; ONE ROOF is not a licensed broker or contractor. Launch preview — copy, services and availability are subject to verification and approval.';
   }
   document.querySelectorAll('#roleGrid .role-btn').forEach(btn => {
     btn.addEventListener('click', () => {

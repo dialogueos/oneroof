@@ -1,7 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ONE ROOF">
-  <rect width="512" height="512" rx="108" fill="#123f35"/>
-  <path d="M100 270 256 134l156 136" fill="none" stroke="#d9b46a" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M146 262v128h220V262" fill="none" stroke="#ffffff" stroke-width="24" stroke-linejoin="round"/>
-  <rect x="222" y="290" width="68" height="100" rx="6" fill="#d9b46a"/>
-  <text x="256" y="476" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="42" letter-spacing="5" fill="#ffffff">ONE ROOF</text>
+  <rect width="512" height="512" rx="116" fill="#0f1c2e"/>
+  <path d="M112 252 256 128l144 124" fill="none" stroke="#d9a24a" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M156 250v142h200V250" fill="none" stroke="#ffffff" stroke-width="22" stroke-linejoin="round"/>
+  <circle cx="256" cy="214" r="16" fill="#d9a24a"/>
+  <circle cx="256" cy="286" r="15" fill="#d9a24a"/>
+  <path d="M256 230v41" stroke="#d9a24a" stroke-width="9"/>
+  <circle cx="206" cy="324" r="17" fill="#2bb3a3"/>
+  <circle cx="306" cy="324" r="17" fill="#d9a24a"/>
+  <circle cx="256" cy="362" r="15" fill="#ffffff"/>
+  <path d="M245 296 214 312 M267 296l32 16 M250 300l4 50" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
 </svg>
