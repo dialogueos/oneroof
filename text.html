@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1c2e">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Text ONE ROOF">
+<meta name="description" content="Text ONE ROOF about your property inquiry at (619) 738-1076. Manual replies during 9:30–11:00 a.m. and 7:00–8:45 p.m. ET weekdays. Message frequency varies. Reply STOP to opt out. No automated texts or marketing lists.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Text ONE ROOF — (619) 738-1076</title>
+<style>
+  :root{
+    --forest:#0f1c2e; --forest-2:#0a1422; --gold:#c8933f; --gold-btn:#d9b46a; --gold-btn-hi:#e6c57f;
+    --gold-soft:#fdf3e1; --bg:#f4f2ed; --card:#ffffff; --ink:#12211d; --muted:#52635d; --line:#dbe3df;
+    --radius:18px; --safe:env(safe-area-inset-bottom, 0px);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55;font-size:16px;
+    overflow-wrap:break-word;padding-bottom:var(--safe);
+  }
+  img{max-width:100%;height:auto}
+  a{color:#0b5f75}
+  .wrap{max-width:640px;margin:0 auto;padding-left:16px;padding-right:16px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* Header / hero */
+  .hero{
+    background:linear-gradient(160deg,#0a1422 0%,#0f1c2e 55%,#1b2c44 100%);
+    color:#fff;padding:16px 0 28px;position:relative;overflow:hidden;
+  }
+  .hero:after{
+    content:"";position:absolute;right:-120px;top:-120px;width:320px;height:320px;
+    border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none;
+  }
+  .brand-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 20px}
+  .brand-logo{
+    height:44px;width:auto;max-width:250px;display:block;object-fit:contain;
+    background:#f7f5ef;padding:4px 8px;border-radius:9px;
+  }
+  .kicker{
+    display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;
+    color:#e8c98a;border:1px solid rgba(232,201,138,.45);padding:5px 10px;border-radius:999px;margin-bottom:12px;
+  }
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:2.05rem;line-height:1.1;margin:0 0 10px;letter-spacing:-.3px}
+  .hero-sub{margin:0;color:#d7e8e2;font-size:1rem;max-width:34em}
+
+  main{padding-top:16px;padding-bottom:8px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 16px 20px;box-shadow:0 10px 30px rgba(18,33,29,.06);margin:0 0 14px;min-width:0;
+  }
+  .card h2{font-family:Georgia,"Times New Roman",serif;font-size:1.3rem;line-height:1.2;margin:0 0 8px;letter-spacing:-.2px}
+  .card p{margin:0 0 10px}
+  .card p:last-child{margin-bottom:0}
+  .muted{color:var(--muted);font-size:.94rem}
+
+  /* Primary SMS CTA */
+  .cta-card{border-top:5px solid var(--gold);padding-top:20px}
+  .sms-cta{
+    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:66px;
+    padding:14px 18px;border-radius:16px;background:var(--gold-btn);color:#241a08;
+    font-weight:800;font-size:1.14rem;line-height:1.2;text-align:center;text-decoration:none;
+    border:2px solid #b8842f;box-shadow:0 8px 18px rgba(15,28,46,.14);
+  }
+  .sms-cta:hover{background:var(--gold-btn-hi)}
+  .sms-cta:active{transform:translateY(1px)}
+  .sms-cta:focus-visible,.copy-btn:focus-visible,.back-link:focus-visible{outline:3px solid #0e7490;outline-offset:3px}
+  .sms-cta svg{flex:none}
+  .sms-cta span{display:block}
+  .sms-cta small{display:block;font-size:.78rem;font-weight:700;color:#4a3612;margin-top:2px}
+  .prefill-note{margin:10px 0 0;font-size:.88rem;color:var(--muted);line-height:1.45}
+  .prefill-note strong{color:var(--ink)}
+
+  .number-block{margin:16px 0 0;padding:14px 14px 12px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+  .number-label{font-size:.72rem;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--muted);margin:0 0 4px !important}
+  .number-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0}
+  .number{
+    font-family:Georgia,"Times New Roman",serif;font-size:1.55rem;font-weight:700;color:var(--forest);
+    letter-spacing:.2px;line-height:1.2;white-space:nowrap;
+  }
+  .copy-btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;
+    border-radius:999px;border:1.5px solid #9aa9a4;background:#fff;color:var(--forest);
+    font:inherit;font-size:.86rem;font-weight:800;cursor:pointer;
+  }
+  .copy-btn:hover{background:#eef3f1}
+  .js-only{display:none}
+  body.js-on .js-only{display:inline-flex}
+  .copy-status{min-height:0;margin:6px 0 0 !important;font-size:.82rem;font-weight:700;color:#166534}
+  .copy-status:empty{margin:0 !important}
+  .copy-status[data-state="failed"]{color:#b42318}
+  .fallback{margin:10px 0 0 !important;font-size:.94rem;color:var(--ink)}
+
+  .disclosure{
+    margin:14px 0 0;padding:13px 14px;border-radius:14px;background:var(--gold-soft);
+    border:1px solid #e7cf9f;color:#3d2c0d;font-size:.92rem;line-height:1.55;
+  }
+  .disclosure p{margin:0 0 8px}
+  .disclosure p:last-child{margin-bottom:0}
+  .disclosure strong{color:#2a1f09}
+
+  /* Lists */
+  .check-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .check-list li{position:relative;padding-left:26px;font-size:.98rem;line-height:1.45}
+  .check-list li:before{
+    content:"";position:absolute;left:2px;top:.35em;width:14px;height:14px;border-radius:50%;
+    background:#e7f3ef;border:1.5px solid #0e7490;
+  }
+  .check-list li:after{
+    content:"";position:absolute;left:6px;top:.62em;width:7px;height:4px;border-left:2px solid #0e7490;
+    border-bottom:2px solid #0e7490;transform:rotate(-45deg);
+  }
+  .check-list strong{color:var(--forest)}
+  .safe-list{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:.96rem}
+  .safe-list li{position:relative;padding-left:20px;line-height:1.45}
+  .safe-list li:before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+
+  .reply-list{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:.96rem}
+  .reply-list li{position:relative;padding-left:18px;line-height:1.45}
+  .reply-list li:before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--forest)}
+
+  /* Prefer not to text */
+  .alt-card{background:#fbf9f5}
+  .back-link{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;width:100%;
+    padding:10px 16px;border-radius:13px;background:var(--forest);color:#fff;font-weight:800;
+    font-size:.96rem;text-decoration:none;border:1px solid var(--forest);
+  }
+  .back-link:hover{background:var(--forest-2)}
+
+  footer{padding:8px 0 calc(28px + var(--safe));color:var(--muted);font-size:.8rem;line-height:1.5;text-align:center}
+  footer p{margin:0 0 4px}
+
+  @media (min-width:560px){
+    .hero{padding-top:20px;padding-bottom:34px}
+    h1{font-size:2.4rem}
+    .card{padding:22px 22px 24px}
+    .number{font-size:1.75rem}
+  }
+  @media (max-width:359px){
+    .number{font-size:1.32rem}
+    .sms-cta{font-size:1.04rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important;animation:none !important}
+  }
+  @media print{
+    body{background:#fff}
+    .hero{background:#fff;color:#000}
+    .hero-sub,.kicker{color:#000}
+    .sms-cta,.copy-btn,.back-link{display:none !important}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand-row">
+      <img class="brand-logo" src="one-roof-logo.png" alt="ONE ROOF — An Opportunity Engine by TaylorD Solutions LLC" width="270" height="46">
+    </div>
+    <p class="kicker">Property options by text</p>
+    <h1>Text ONE ROOF</h1>
+    <p class="hero-sub">Have a property question? Text ONE ROOF — our property-options line — and a person will reply by text about your property inquiry.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card cta-card" aria-labelledby="cta-title">
+    <h2 id="cta-title" class="sr-only">Start a text to ONE ROOF</h2>
+    <a class="sms-cta" id="sms-cta" href="sms:+16197381076?body=Hi%20ONE%20ROOF%20-%20I%27d%20like%20to%20talk%20about%20my%20property." aria-label="Text ONE ROOF at (619) 738-1076 — opens your Messages app with a ready-to-send note">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <path d="M4 6.5A3.5 3.5 0 0 1 7.5 3h15A3.5 3.5 0 0 1 26 6.5v10a3.5 3.5 0 0 1-3.5 3.5H16l-6.2 5.2A.8.8 0 0 1 8.5 24.6V20H7.5A3.5 3.5 0 0 1 4 16.5v-10Z" fill="#0f1c2e"/>
+        <circle cx="10.5" cy="11.5" r="1.5" fill="#d9b46a"/>
+        <circle cx="15" cy="11.5" r="1.5" fill="#d9b46a"/>
+        <circle cx="19.5" cy="11.5" r="1.5" fill="#d9b46a"/>
+      </svg>
+      <span>Text ONE ROOF<small>Opens Messages with a ready-to-send note</small></span>
+    </a>
+    <p class="prefill-note">Pre-filled note: <strong>“Hi ONE ROOF - I'd like to talk about my property.”</strong> You can edit it before sending.</p>
+
+    <div class="number-block">
+      <p class="number-label">ONE ROOF text line</p>
+      <p class="number-row">
+        <span class="number" id="text-line-number">(619) 738-1076</span>
+        <button type="button" class="copy-btn js-only" id="copy-number" aria-label="Copy ONE ROOF text line number, (619) 738-1076">Copy number</button>
+      </p>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      <p class="fallback">If the button doesn't open Messages, text (619) 738-1076 directly.</p>
+    </div>
+
+    <div class="disclosure" id="text-disclosures" aria-label="How ONE ROOF text replies work">
+      <p><strong>How texting works:</strong> By texting us first, you're asking ONE ROOF to reply by text about your property inquiry. We reply manually during 9:30–11:00 a.m. and 7:00–8:45 p.m. ET weekdays. Message frequency varies. Reply STOP to opt out. No automated texts or marketing lists. No cold texts.</p>
+      <p>Texting ONE ROOF does not create an offer, agreement, or valuation.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="include-title">
+    <h2 id="include-title">What to include in your text</h2>
+    <p class="muted">A few basics help us reply usefully. Keep it short — no forms needed.</p>
+    <ul class="check-list">
+      <li><strong>Your name</strong></li>
+      <li><strong>Property city</strong> — no street address needed</li>
+      <li><strong>What you're thinking about:</strong> selling, staying &amp; improving, or just exploring (not sure yet is fine too)</li>
+      <li><strong>Optional:</strong> approximate number of units if it's an apartment building</li>
+      <li><strong>Anything specific</strong> you'd like to figure out</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="safe-title">
+    <h2 id="safe-title">Keep it simple — don't send sensitive information</h2>
+    <p>Please don't text Social Security numbers, bank or account numbers, passwords, gate codes, or other sensitive personal information. We only need enough to understand your property inquiry.</p>
+    <ul class="safe-list">
+      <li>No SSN, tax IDs, or government ID numbers</li>
+      <li>No bank details, card numbers, or wire instructions</li>
+      <li>No tenant names, lease files, or other people's private records</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="works-title">
+    <h2 id="works-title">How the ONE ROOF text line works</h2>
+    <ul class="reply-list">
+      <li>ONE ROOF's text line is for property inquiries. Text us about your property and what you're considering.</li>
+      <li>We reply manually during 9:30–11:00 a.m. and 7:00–8:45 p.m. ET, weekdays only.</li>
+      <li>Message frequency varies. Reply STOP at any time to opt out — STOP is honored promptly and permanently.</li>
+      <li>No automated texts, no marketing lists, and no cold texts. We only text people who asked us to.</li>
+      <li>If you text after hours, we'll reply during the next reply window.</li>
+    </ul>
+  </section>
+
+  <section class="card alt-card" aria-labelledby="alt-title">
+    <h2 id="alt-title">Prefer not to text?</h2>
+    <p>Use the ONE ROOF website instead — the guide, the planner, or the Get Started form. No text required.</p>
+    <a class="back-link" href="index.html">Open the ONE ROOF website</a>
+  </section>
+
+  <noscript>
+    <p class="muted" style="text-align:center;margin:0 0 14px">JavaScript is off — that's fine. The Text ONE ROOF button opens your Messages app, and you can text (619) 738-1076 directly.</p>
+  </noscript>
+</main>
+
+<footer class="wrap">
+  <p><strong>ONE ROOF</strong> — One property. More possibilities. The right next step. An opportunity engine by TaylorD Solutions LLC.</p>
+  <p>ONE ROOF is the property business of TaylorD Solutions LLC. No legal, tax, financial or valuation advice; ONE ROOF is not a licensed broker or contractor.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  if (document.body) { document.body.classList.add('js-on'); }
+  var NUMBER = '(619) 738-1076';
+  var btn = document.getElementById('copy-number');
+  var status = document.getElementById('copy-status');
+  if (!btn || !status) { return; }
+
+  function done(ok) {
+    status.textContent = ok
+      ? 'Copied ' + NUMBER + '. Paste it into your Messages app.'
+      : 'Copy failed — please type ' + NUMBER + ' into your Messages app.';
+    status.setAttribute('data-state', ok ? 'copied' : 'failed');
+  }
+
+  function fallbackCopy() {
+    var ta = null;
+    try {
+      ta = document.createElement('textarea');
+      ta.value = NUMBER;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      done(!!ok);
+    } catch (e) {
+      if (ta && ta.parentNode) { ta.parentNode.removeChild(ta); }
+      done(false);
+    }
+  }
+
+  btn.addEventListener('click', function () {
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(NUMBER).then(function () { done(true); }, fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    } catch (e) {
+      fallbackCopy();
+    }
+  });
+})();
+</script>
+</body>
+</html>
