@@ -967,7 +967,7 @@ tr:last-child td{border-bottom:0}
           </div>
         </div>
       </div>
-      <div class="note" style="margin-top:12px"><strong>Ready to talk it through?</strong> If you want a next step, use the guide so your consent and choices are recorded properly. <button type="button" class="btn btn-solid btn-sm" style="margin-left:6px" onclick="openChat('undecided')">Open the guide</button></div>
+      <div class="note" style="margin-top:12px"><strong>Ready to talk it through?</strong> If you want a next step, use the guide to explore your options, then prepare a request if you choose. <button type="button" class="btn btn-solid btn-sm" style="margin-left:6px" onclick="openChat('undecided')">Open the guide</button></div>
     </div>
   </section>
 
@@ -1166,7 +1166,7 @@ tr:last-child td{border-bottom:0}
         <div class="card"><h3>Who we are — and who we aren't</h3><ul class="list-check"><li>ONE ROOF is a property opportunity business, not a law firm, CPA, lender, or licensed broker/contractor.</li><li>If a licensed partner or vetted provider is involved, we tell you who they are and what they do before anything is agreed.</li><li>We do not claim services, markets or provider capacity that aren't verified.</li></ul></div>
         <div class="card"><h3>You stay in control</h3><ul class="list-check"><li>Contact details are optional unless you ask for a reply or appointment.</li><li>Consent is unchecked by default and scoped only to the contact method and property inquiry you choose.</li><li>You can edit your answers, contact us directly, or say STOP to end the on-device guide. Reply STOP directly to stop an existing conversation.</li></ul></div>
         <div class="card"><h3>Your information</h3><ul class="list-check"><li>We ask only for what's needed to understand your property inquiry.</li><li>No automatic marketing enrollment. No selling your data. No sharing with multiple providers without your permission.</li><li>The guide keeps answers on this device. Get Started prepares an email draft; it is not sent until you press Send in your email app. <em>Full privacy notice and terms will be posted as the site develops.</em></li></ul></div>
-        <div class="card"><h3>Plain dealing</h3><ul class="list-check"><li>No fake urgency, fake testimonials or guaranteed outcomes.</li><li>Calculators are estimates only — not appraisals, offers or advice.</li><li>If we can't help or it isn't a fit, we'll say so and close politely.</li><li>Questions or a concern? Ask for a person in the chat — a human follow-up request is recorded in the .</li></ul></div>
+        <div class="card"><h3>Plain dealing</h3><ul class="list-check"><li>No fake urgency, fake testimonials or guaranteed outcomes.</li><li>Calculators are estimates only — not appraisals, offers or advice.</li><li>If we can't help or it isn't a fit, we'll say so and close politely.</li><li>Questions or a concern? Use Get Started to prepare an email request or text ONE ROOF directly.</li></ul></div>
       </div>
       <div class="note" style="margin-top:12px"><strong>One standard.</strong> ONE ROOF does not sell or share your information with other companies without your permission. Your inquiry stays with ONE ROOF.</div>
     </div>
@@ -1209,7 +1209,7 @@ tr:last-child td{border-bottom:0}
       <div class="section-head">
         <div class="eyebrow">Contact</div>
         <h2>Start with the guide — or ask for a person.</h2>
-        <p class="lede">Text ONE ROOF at <a href="sms:+16197381076" style="font-weight:800">(619) 738-1076</a> or <a href="text.html" style="font-weight:800">open the Text ONE ROOF page</a> — or use the guide or the Get Started form and ask for a person at any time. We reply manually during 9:30–11:00 a.m. and 7:00–8:45 p.m. ET weekdays. Reply STOP to opt out.</p>
+        <p class="lede">Text ONE ROOF at <a href="sms:+16197381076" style="font-weight:800">(619) 738-1076</a> or <a href="text.html" style="font-weight:800">open the Text ONE ROOF page</a> — or use the guide or the Get Started form and choose Get Started or Text ONE ROOF at any time. We reply manually during 9:30–11:00 a.m. and 7:00–8:45 p.m. ET weekdays. Reply STOP to opt out.</p>
       </div>
       <div class="grid grid-3">
         <div class="card"><span class="tag">Property inquiry</span><h3>Get started</h3><p>Tell us about your property and what you need. Prepare a request in your own email app.</p><div class="card-cta"><button type="button" class="btn btn-solid btn-sm" onclick="go('review')">Get started</button></div></div>
@@ -1321,26 +1321,7 @@ tr:last-child td{border-bottom:0}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- Netlify Forms static detection (used only on live hosted deployment; local file makes zero network calls) -->
-<form name="lead-capture" data-netlify="true" netlify-honeypot="bot-field" hidden>
-  <input type="hidden" name="form-name" value="lead-capture">
-  <input name="bot-field">
-  <input name="lead_type">
-  <input name="name">
-  <input name="organization">
-  <input name="role">
-  <input name="category">
-  <input name="city_area">
-  <input name="units">
-  <input name="objective">
-  <input name="timeline">
-  <input name="channel">
-  <input name="contact">
-  <input name="notes">
-  <input name="consent_text">
-  <input name="source">
-  <input name="page_url">
-</form>
+
 
 <script>
 'use strict';
@@ -1482,7 +1463,7 @@ function fallbackCopy(text) {
 
 
 
-const state = {interactions:[],suppressions:[]};
+let lastDraftReceipt = '';
 /* ============ Public navigation & planner ============ */
 function go(page) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -1594,7 +1575,6 @@ function copySummary() {
 
 /* ============ Chat guide (deterministic, works offline) ============ */
 let chat = null;
-const CHAT_SLOTS = ['Next business day · 10:00 AM ET', 'Next business day · 2:00 PM ET', 'Day after · 10:00 AM ET', 'Day after · 4:00 PM ET'];
 function newChatState() {
   return {
     step: 'goal', finished: false, humanRequested: false,
@@ -1605,7 +1585,7 @@ function newChatState() {
 function openChat(goal, prefill) {
   if (!chat || chat.finished) {
     chat = newChatState();
-    pushBot('Hi — I\'m the ONE ROOF guide. I can help you sort out your property options in about two minutes. You can ask for a person at any time.');
+    pushBot('Hi — I\'m the ONE ROOF guide. I can help you sort out your property options in about two minutes. You can choose Get Started or Text ONE ROOF at any time.');
   }
   $('chatOverlay').classList.remove('hidden');
   const launcher = $('chatLauncher'); if (launcher) launcher.classList.add('hidden');
@@ -1618,12 +1598,14 @@ function openChat(goal, prefill) {
   setTimeout(() => { const inp = $('chatInput'); if (inp && !$('chatForm').classList.contains('hidden')) inp.focus(); }, 60);
 }
 function closeChat() {
+  chat = null;
+  $('chatMessages').innerHTML=''; $('chatInput').value=''; $('chatQuick').innerHTML=''; $('chatConsent').innerHTML='';
   $('chatOverlay').classList.add('hidden');
   const launcher = $('chatLauncher');
   if (launcher) launcher.classList.remove('hidden');
 }
 function prefillGoal(goal, prefill) {
-  if (goal === 'partner') { chat.data.goal = 'partner'; askPartnerOrg(); return; }
+  if (goal === 'partner') { chatHuman(); return; }
   chat.data.goal = goal === 'sell' ? 'Sell' : goal === 'stay' ? 'Stay / improve' : 'Undecided / exploring';
   if (prefill.loc) chat.data.location = prefill.loc;
   if (prefill.pt) chat.data.propertyType = ({ house: '5-bedroom / 2-bath house (or other single-family home)', small: 'Small multifamily (5–25 units)', mid: 'Mid-size multifamily (26–40 units)', larger: 'Larger / mixed-use / hotel-motel' })[prefill.pt] || '';
@@ -1677,7 +1659,7 @@ function askTimeline() {
 }
 function askNotes() {
   chat.step = 'notes';
-  pushBot('Anything important about the property or your goals? This is optional — you can skip.');
+  pushBot('Anything important about the property or your goals? Keep personal contact details out of the guide, or skip.');
   renderChat();
 }
 function computeRoute() {
@@ -1704,38 +1686,6 @@ function routeSentence(route, objective) {
   if (route === 'UNDECIDED') return 'No pressure to decide — we can pick one useful next step that you choose.';
   if (route === 'PARTNER') return 'We\'ll route partner inquiries for internal review.';
   return 'Closed politely and suppressed — no follow-up.';
-}
-function askSlot() {
-  chat.step = 'slot';
-  pushBot('Here are a few appointment times (suggested times only; no booking or request is sent by this guide):');
-  renderChat();
-}
-function askName() {
-  chat.step = 'name';
-  pushBot('What\'s your first name? (Optional — type Skip to continue.)');
-  renderChat();
-}
-function askChannel() {
-  chat.step = 'channel';
-  pushBot('How would you prefer to be contacted about this property inquiry?');
-  renderChat();
-}
-function askContact() {
-  chat.step = 'contact';
-  const ch = chat.data.channel;
-  pushBot('What\'s the best ' + (ch === 'Email' ? 'email' : ch === 'Phone call' ? 'phone number' : 'mobile number or email') + ' for ' + (ch === 'Email' ? 'email' : ch === 'Phone call' ? 'a phone call' : 'a text') + '?');
-  renderChat();
-}
-function askConsent() {
-  chat.step = 'consent';
-  chat.data.consent = false;
-  pushBot('Almost done. Please review the consent below. If you\'d rather not share contact details, choose "No thanks — share without contact" and we\'ll still record your answers.');
-  renderChat();
-}
-function askPartnerOrg() {
-  chat.step = 'partnerOrg';
-  pushBot('Tell us your organization and the service area you cover.');
-  renderChat();
 }
 function chatQuickOptions() {
   switch (chat.step) {
@@ -1764,10 +1714,7 @@ function chatQuickOptions() {
     }
     case 'timeline': return ['As soon as possible', '3–6 months', '6–12 months', 'Just exploring'].map(x => ({ label: x, v: x }));
     case 'notes': return [{ label: 'Skip', v: '__skip__' }];
-    case 'nextstep': return [{ label: 'Book an appointment', v: '__book__' }, { label: 'Request a callback or reply', v: '__reply__' }, { label: 'Just share my answers — no contact', v: '__nocontact__' }, { label: 'Start over', v: '__restart__' }];
-    case 'slot': return CHAT_SLOTS.map(x => ({ label: x, v: x }));
-    case 'name': return [{ label: 'Skip', v: '__skip__' }];
-    case 'channel': return [{ label: 'Email', v: 'Email' }, { label: 'Phone call', v: 'Phone call' }, { label: 'Text message', v: 'Text message' }];
+    case 'nextstep': return [{ label: 'Prepare an email request', v: '__reply__' }, { label: 'Text ONE ROOF', v: '__text__' }, { label: 'Close without contact', v: '__nocontact__' }, { label: 'Start over', v: '__restart__' }];
     case 'finished': return [{ label: 'Start a new conversation', v: '__restart__' }];
     default: return [];
   }
@@ -1786,18 +1733,7 @@ function renderChat() {
   quick.innerHTML = withStop.map(o => '<button type="button" class="quick-btn' + (o.v === '__stop__' ? ' stop' : '') + '" onclick="chatQuick(' + JSON.stringify(o.v).replace(/"/g, '&quot;') + ')">' + esc(o.label) + '</button>').join('') +
     (chat.step !== 'consent' && !chat.finished ? '<button type="button" class="quick-btn stop" onclick="chatQuick(\'__stop__\')">STOP — do not contact me</button>' : '');
   quick.classList.toggle('hidden', chat.step === 'consent' || chat.finished ? false : opts.length === 0);
-  const consent = $('chatConsent');
-  if (chat.step === 'consent') {
-    consent.classList.remove('hidden');
-    const actionLabel = chat.data.intent === 'book' ? 'Confirm consent & book appointment' : 'Confirm consent & send request';
-    consent.innerHTML = '<label class="consent-label"><input type="checkbox" id="chatConsentBox" onchange="chatConsentChange(this.checked)"><span>' + esc(CONSENT_TEXT) + '</span></label>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:7px"><button type="button" class="btn btn-teal btn-sm" onclick="chatConsentConfirm()">' + actionLabel + '</button>' +
-      '<button type="button" class="btn btn-ghost btn-sm" onclick="chatConsentDecline()">No thanks — share without contact</button></div>' +
-      '<div id="consentError" class="pill-note" style="color:#b42318"></div>';
-  } else {
-    consent.classList.add('hidden');
-    consent.innerHTML = '';
-  }
+  const consent = $('chatConsent'); consent.classList.add('hidden'); consent.innerHTML = '';
   const form = $('chatForm');
   form.classList.toggle('hidden', chat.step === 'consent' || chat.finished);
   const input = $('chatInput');
@@ -1808,25 +1744,29 @@ function renderChat() {
 }
 function chatRestart() {
   chat = newChatState();
-  pushBot('Hi — I\'m the ONE ROOF guide. I can help you sort out your property options in about two minutes. You can ask for a person at any time.');
+  pushBot('Hi — I\'m the ONE ROOF guide. I can help you sort out your property options in about two minutes. You can choose Get Started or Text ONE ROOF at any time.');
   askGoal();
 }
 function chatHuman() {
-  if (!chat) { chat = newChatState(); $('chatOverlay').classList.remove('hidden'); askGoal(); }
-  chat.humanRequested = true;
-  pushSys('To reach ONE ROOF, close this guide and choose Get Started or Text ONE ROOF. Nothing has been sent.');
-
-
-
-
+  if (!chat) chat = newChatState();
+  chat.step = 'nextstep';
+  pushSys('To reach ONE ROOF, choose Prepare an email request or Text ONE ROOF. Nothing has been sent.');
   renderChat();
-  toast('Use Get Started or Text ONE ROOF to contact a person.');
+}
+function endGuide(message) {
+  chat = newChatState();
+  chat.finished = true;
+  chat.step = 'finished';
+  chat.lastReceiptText = message + ' Nothing was sent.';
+  pushBot(message + ' Nothing was sent.');
+  $('chatInput').value = '';
+  renderChat();
 }
 function chatQuick(v) {
   if (v === '__stop__') { doStop('Visitor chose STOP in chat'); return; }
   if (v === '__restart__') { chatRestart(); return; }
   if (v === '__skip__') { handleChatInput(''); return; }
-  if (v === '__book__' || v === '__reply__' || v === '__nocontact__') { handleChatInput(v); return; }
+  if (v === '__reply__' || v === '__text__' || v === '__nocontact__') { handleChatInput(v); return; }
   if (v === '__type__') { $('chatInput').focus(); return; }
   handleChatInput(v, true);
 }
@@ -1903,148 +1843,26 @@ function handleChatInput(text, isQuick) {
       else { pushUser(raw); d.notes = raw; }
       askNextStep(); break;
     case 'nextstep':
-      pushUser(raw);
-      if (raw === '__book__' || /^book/.test(low)) { d.intent = 'book'; askSlot(); }
-      else if (raw === '__reply__' || /callback|reply/.test(low)) { d.intent = 'reply'; askName(); }
-      else if (raw === '__nocontact__' || /just share|no contact/.test(low)) { d.intent = 'nocontact'; finishNoContact(); }
-      else if (raw === '__restart__' || /start over/.test(low)) { chatRestart(); }
+      if (raw === '__reply__' || /email|callback|reply|appointment/.test(low)) {
+        const picked = {};
+        const exact = (value,id) => Array.from($(id).options || []).some(o=>o.value===value) ? value : '';
+        picked.type=exact(d.propertyType,'roType'); picked.role=exact(d.role,'roRole'); picked.goal=exact(d.objective,'roGoal'); picked.timeline=exact(d.timeline,'roTimeline');
+        endGuide('Guide closed and answers discarded.'); closeChat(); openConnect('owner',picked);
+      } else if (raw === '__text__' || /text|sms/.test(low)) {
+        endGuide('Guide closed and answers discarded.'); closeChat(); window.location.href='text.html';
+      } else if (raw === '__nocontact__' || /no contact|close/.test(low)) endGuide('Guide closed and answers discarded.');
+      else if (raw === '__restart__' || /start over/.test(low)) chatRestart();
       else { pushBot('Choose one of the options below, or type STOP to end.'); renderChat(); }
       break;
-    case 'slot':
-      if (isQuick || CHAT_SLOTS.indexOf(raw) >= 0) pushUser(raw);
-      d.slot = raw || CHAT_SLOTS[0];
-      askName(); break;
-    case 'name':
-      if (raw === '__skip__' || low === 'skip') d.name = ''; else { pushUser(raw); d.name = raw; }
-      askChannel(); break;
-    case 'channel':
-      pushUser(raw);
-      if (/email/.test(low)) d.channel = 'Email';
-      else if (/phone|call/.test(low)) d.channel = 'Phone call';
-      else if (/text|sms|mobile/.test(low)) d.channel = 'Text message';
-      else { pushBot('Please choose Email, Phone call, or Text message.'); renderChat(); break; }
-      askContact(); break;
-    case 'contact':
-      pushUser(raw);
-      if (d.channel === 'Email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) { pushBot('That doesn\'t look like an email. Please enter a valid email address, or choose STOP to end.'); renderChat(); break; }
-      if ((d.channel === 'Phone call' || d.channel === 'Text message') && !/[0-9]{7,}/.test(raw.replace(/[^0-9]/g, ''))) { pushBot('That doesn\'t look like a phone number. Please enter at least 7 digits, or choose STOP to end.'); renderChat(); break; }
-      d.contact = raw;
-      askConsent(); break;
-    case 'partnerOrg':
-      pushUser(raw);
-      d.org = raw;
-      askChannel(); break;
     default: renderChat();
   }
 }
-function maskedContact() {
-  const c = chat && chat.data.contact;
-  if (!c) return '—';
-  if (c.indexOf('@') > 0) { const p = c.split('@'); return p[0].slice(0, 2) + '***@' + p[1]; }
-  return c.slice(0, 3) + '***' + c.slice(-2);
-}
-function isSuppressedContact(contact) {
-  if (!contact) return false;
-  const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9@+]/g, '');
-  const t = norm(contact);
-  return state.suppressions.some(s => s.contactNorm && norm(s.contactNorm) === t);
-}
 function doStop(reason) {
-  const d = chat.data;
-  const supId = uid('SUP');
-  const contactNorm = d.contact || '';
-  state.suppressions.push({ id: supId, createdAt: nowISO(), reason: reason || 'Visitor said STOP', scope: 'Chat visitor — do not contact', contactMasked: contactNorm ? maskedContact() : '—', contactNorm: contactNorm ? contactNorm.toLowerCase().replace(/[^a-z0-9@+]/g, '') : '' });
-  const receiptId = uid('REQ');
-  const inter = {
-    id: uid('INT'), createdAt: nowISO(), source: 'guide_chat', route: 'STOP', path: 'Suppressed — no follow-up',
-    propertyType: d.propertyType || '—', role: d.role || '—', location: d.location || '—', units: d.units || '—', objective: d.objective || 'STOP',
-    timeline: d.timeline || '—', notes: d.notes || '', name: d.name || '', channel: d.channel || '', contact: d.contact || '', consent: false, consentText: '',
-    slot: '', status: 'Suppressed', receiptId: receiptId, humanRequested: !!chat.humanRequested,
-    transcript: chat.messages.map(m => m.role.toUpperCase() + ': ' + (m.text || '[receipt]')).join('\n')
-  };
-  state.interactions.unshift(inter);
-
-
-  pushBot('Thanks for telling us. This guide is now closed on your device. Nothing was sent. To stop an existing contact, reply STOP directly.');
-  chat.finished = true;
-  chat.lastReceiptText = ['ONE ROOF STOP confirmation', 'Reference: ' + receiptId, 'Status: closed on this device', 'Nothing was sent.'].join('\n');
-  pushReceipt('<strong>Guide closed.</strong><br>Nothing was sent. Reply STOP directly to stop an existing contact.<br><button type="button" class="btn btn-ghost btn-sm" onclick="copyReceipt()">Copy confirmation</button>');
-  renderChat();
-
-  toast('Guide closed.');
-}
-function receiptBlock(rec, summary) {
-  return '<strong>' + esc(summary) + '</strong><br>Reference: <code>' + esc(rec.receipt_id) + '</code><br>' +
-    'Status: <strong>' + esc(rec.status) + '</strong><br>' +
-    'Route: ' + esc(rec.route) + ' — ' + esc(rec.path) + '<br>' +
-    (rec.appointment ? 'Appointment slot: ' + esc(rec.appointment) + '<br>' : '') +
-    (rec.contact_channel ? 'Reply method: ' + esc(rec.contact_channel) + (rec.contact_masked ? ' · ' + esc(rec.contact_masked) : '') + '<br>' : '') +
-    'Consent: ' + (rec.consent_checked ? 'yes — scoped to this property inquiry and selected method' : 'not provided (no reply requested)') + '<br>' +
-    'Nothing sent. To contact ONE ROOF, use Get Started or Text ONE ROOF.<br>' +
-    '<button type="button" class="btn btn-ghost btn-sm" style="margin-top:7px" onclick="copyReceipt()">Copy confirmation</button>';
-}
-function buildReceipt(inter, status, summary) {
-  const rec = {
-    receipt_id: inter.receiptId, status: status, route: inter.route, path: inter.path,
-    appointment: inter.slot || null, contact_channel: inter.channel || null, contact_masked: inter.consent ? maskedContact() : '',
-    consent_checked: !!inter.consent, crm_write: false, marketing_enrollment: false, timestamp: nowISO()
-  };
-  chat.lastReceiptText = ['ONE ROOF — confirmation (on-device draft)', 'Reference: ' + rec.receipt_id, 'Status: ' + rec.status, 'Route: ' + rec.route + ' — ' + rec.path,
-    rec.appointment ? 'Appointment slot: ' + rec.appointment : '', rec.contact_channel ? 'Reply method: ' + rec.contact_channel : '',
-    'Consent: ' + (rec.consent_checked ? 'Yes — scoped to selected method and this property inquiry' : 'No contact requested'),
-    'Nothing was sent.'].filter(Boolean).join('\n');
-  return receiptBlock(rec, summary);
-}
-function finalizeInteraction(contactStatus) {
-  const d = chat.data;
-  computeRoute();
-  const receiptId = uid('REQ');
-  const consentChecked = !!contactStatus && !!d.consent;
-  if (consentChecked && isSuppressedContact(d.contact)) {
-    pushSys('That contact was marked STOP on this device. We won\'t send or book anything. If you believe this is a mistake, ask for a person.');
-    renderChat();
-    return;
-  }
-  const fingerprint = [d.route, d.propertyType, d.location, d.channel, String(d.contact || '').toLowerCase(), d.slot || '', d.name || ''].join('|');
-  const dup = state.interactions.find(x => x.fingerprint && x.fingerprint === fingerprint && x.status !== 'Suppressed');
-  if (dup) {
-    pushSys('This looks like a request you already prepared (receipt ' + dup.receiptId + '). Review the existing confirmation.');
-    renderChat();
-    return;
-  }
-  const status = consentChecked ? (d.intent === 'book' ? 'Appointment requested' : 'Reply requested') : 'Shared — no contact';
-  const inter = {
-    id: uid('INT'), createdAt: nowISO(), source: 'guide_chat', route: d.route, path: d.path,
-    propertyType: d.propertyType || '—', role: d.role || '—', location: d.location || '—', units: d.units || '—',
-    objective: d.objective || '—', timeline: d.timeline || '—', notes: d.notes || '', org: d.org || '',
-    name: d.name || '', channel: consentChecked ? d.channel : '', contact: consentChecked ? d.contact : '',
-    consent: consentChecked, consentText: consentChecked ? CONSENT_TEXT : '', consentAt: consentChecked ? nowISO() : '',
-    slot: (consentChecked && d.intent === 'book') ? d.slot : '', status: status, receiptId: receiptId,
-    humanRequested: !!chat.humanRequested, fingerprint: fingerprint, statusDetail: status,
-    transcript: chat.messages.map(m => m.role.toUpperCase() + ': ' + (m.text || '[receipt]')).join('\n')
-  };
-  state.interactions.unshift(inter);
-  const summary = consentChecked ? (d.intent === 'book' ? 'Appointment request recorded — on-device draft' : 'Reply request recorded — on-device draft') : 'Answers recorded — no contact requested';
-
-
-  const html = buildReceipt(inter, status, summary);
-  pushReceipt(html);
-  chat.finished = true;
-  renderChat();
-
-  toast('Recorded locally — nothing sent.');
-}
-function chatConsentChange(checked) { if (chat) chat.data.consent = !!checked; const e = $('consentError'); if (e && checked) e.textContent = ''; }
-function chatConsentConfirm() {
-  if (!chat || chat.step !== 'consent') return;
-  if (!chat.data.consent) { const e = $('consentError'); if (e) e.textContent = 'Please tick the consent box to continue — or choose "No thanks — share without contact".'; return; }
-  finalizeInteraction(true);
-}
-function chatConsentDecline() { if (!chat) return; chat.data.consent = false; finalizeInteraction(false); }
-function finishNoContact() {
-  chat.data.intent = 'nocontact';
-  chat.data.consent = false;
-  finalizeInteraction(false);
+  endGuide('STOP: guide closed and answers discarded. Reply STOP directly to stop any existing conversation.');
+  for (const id of ['rform-owner','rform-provider']) { const f=$(id); if(f) f.reset(); }
+  const receipt=$('reviewReceipt'); if(receipt) receipt.innerHTML='';
+  lastDraftReceipt='';
+  toast('Guide closed. Nothing was sent.');
 }
 function copyReceipt() {
   if (!chat || !chat.lastReceiptText) return;
@@ -2186,14 +2004,8 @@ function copyReceipt() {
 
 
 
-function copyInteractionReceipt(id) {
-  const i = state.interactions.find(x => x.id === id); if (!i) return;
-  const txt = ['ONE ROOF — on-device request summary', 'Reference: ' + (i.receiptId || i.id), 'Status: ' + i.status, 'Route: ' + i.route + ' — ' + i.path,
-    'Property: ' + i.propertyType + ' · Role: ' + i.role + ' · Location: ' + i.location + ' · Units: ' + i.units,
-    'Objective: ' + i.objective + ' · Timing: ' + i.timeline, i.slot ? 'Appointment slot: ' + i.slot : '',
-    i.consent ? 'Consent: yes — ' + i.channel + ' · ' + i.contact : 'Consent: no contact requested',
-    'Created: ' + i.createdAt, 'Nothing was sent.'].filter(Boolean).join('\n');
-  copyText(txt).then(ok => toast(ok ? 'Receipt copied.' : 'Copy blocked.'));
+function copyInteractionReceipt() {
+  if(lastDraftReceipt) copyText(lastDraftReceipt).then(ok => toast(ok ? 'Draft confirmation copied.' : 'Copy blocked.'));
 }
 
 
@@ -2532,7 +2344,7 @@ const BLOG_POSTS = [
     body: [
       "Mixed-use buildings, larger commercial-residential properties and independent hotel or motel properties do not fit a one-size-fits-all checklist. The right next step depends on use, condition, operations, debt and what the owner actually wants.",
       "We begin by listening: are you exploring a sale, comparing improvement options, looking at operating costs, or just trying to understand value? We do not demand tenant records or sensitive financials in chat, and we do not invent offers or valuations.",
-      "If a property needs more discussion, request an appointment and we can confirm any available time. If it is not a fit for ONE ROOF, we will tell you plainly and close politely.",
+      "If a property needs more discussion, prepare a request so we can discuss it with you. If it is not a fit for ONE ROOF, we will tell you plainly and close politely.",
       "No pressure. No obligation. Ask for a person at any time."
     ],
     cta: [{ label: "Start a commercial conversation", action: "chat:commercial:larger" }, { label: "Read Trust & Safety", action: "go:trust" }]
@@ -2814,7 +2626,10 @@ const CONSENT_PROVIDER = 'I’m asking ONE ROOF to contact me by my selected met
 
 let reviewSource = '';
 function reviewTab(tab) {
-  reviewSource = '';
+  reviewSource = ''; lastDraftReceipt = '';
+  ['rform-owner','rform-provider'].forEach(id=>{const f=$(id); if(f)f.reset();});
+  ['roConsent','rpConsent'].forEach(id=>{const c=$(id);if(c)c.checked=false;});
+  ['roError','rpError'].forEach(id=>{const e=$(id);if(e)e.textContent='';});
   ['owner','provider'].forEach(t => {
     const pane = $('rform-' + t), tb = $('rtab-' + t);
     if (pane) pane.classList.toggle('hidden', t !== tab);
@@ -2829,7 +2644,7 @@ function openConnect(tab, prefill) {
   go('review'); reviewTab(tab);
   reviewSource = prefill.source || '';
   const set = (id, val) => { const el = $(id); if (el && val !== undefined && val !== null && val !== '') el.value = val; };
-  if (tab === 'owner') { set('roType', prefill.type); set('roGoal', prefill.goal); set('roCity', prefill.city); set('roUnits', prefill.units); set('roTimeline', prefill.timeline); }
+  if (tab === 'owner') { set('roType', prefill.type); set('roRole', prefill.role); set('roGoal', prefill.goal); set('roCity', prefill.city); set('roUnits', prefill.units); set('roTimeline', prefill.timeline); }
   else if (tab === 'provider') { set('rpCategory', prefill.category); set('rpArea', prefill.area); set('rpWant', prefill.want); }
 
 
@@ -2861,13 +2676,12 @@ function submitConnect(ev, kind) {
       if (!role || !type || !city || !goal || !timeline || !channel || !contact) { err('Please complete the required fields (*).'); return; }
       if (!consent) { err('Please tick the consent box — or use the guide chat without sharing contact details.'); return; }
       if (!validContact(channel, contact)) { err(channel === 'Email' ? 'Please enter a valid email address.' : 'Please enter a valid phone number.'); return; }
-      if (isSuppressedContact(contact)) { err('That contact was marked STOP on this device, so we won’t submit or contact it.'); return; }
       let route = 'SELL', path = 'OWNED / CLOSE (eligibility review)';
       if (/Hardscape|Solar|Renovation|Lower operating|Raise value/i.test(goal)) { route = 'STAY'; path = 'PARTNER / REFERRAL (provider capacity check required)'; }
       else if (/Not sure/i.test(goal)) { route = 'UNDECIDED'; path = 'One useful next step — owner chooses'; }
       else if (/Compare sell/i.test(goal)) { path = 'UNDECIDED — options review'; }
       else if (/List with/i.test(goal)) { path = 'LICENSED / PARTNER ROUTE (role check required)'; }
-      inter = { id: uid('INT'), createdAt: now, source: 'connect_form_owner' + (reviewSource ? ':' + reviewSource : ''), leadType: 'owner', route: route, path: path, propertyType: type, role: role, location: city, units: units, objective: goal, timeline: timeline, notes: notes, name: name, channel: channel, contact: contact, consent: true, consentText: CONSENT_TEXT, consentAt: now, slot: '', status: 'Reply requested', receiptId: uid('REQ'), humanRequested: false, transcript: 'Connect form (owner/services): ' + goal + ' · ' + type + ' · ' + city };
+      inter = { id: uid('INT'), createdAt: now, source: 'connect_form_owner' + (reviewSource ? ':' + reviewSource : ''), leadType: 'owner', route: route, path: path, propertyType: type, role: role, location: city, units: units, objective: goal, timeline: timeline, notes: notes, name: name, channel: channel, contact: contact, consent: true, consentText: CONSENT_TEXT, consentAt: now, slot: '', status: 'Reply requested', receiptId: uid('REQ'), humanRequested: false };
       showReviewNext('<h3>What happens next — owner / service request</h3><ul><li>Once you send the request, a person can review your property basics and goal.</li><li>If a next step fits, we confirm the details with you first — no surprise handoffs.</li><li>If a licensed partner or provider is involved, we tell you who and why before anything is shared.</li><li>You can reply STOP at any time. No automatic marketing enrollment.</li></ul>');
       const mag = $('ownerMagnet'); if (mag) mag.classList.remove('hidden');
     } else if (kind === 'provider') {
@@ -2876,8 +2690,7 @@ function submitConnect(ev, kind) {
       if (!org || !name || !cat || !area || !want || !channel || !contact) { err('Please complete the required fields (*).'); return; }
       if (!consent) { err('Please tick the consent box to send your partner inquiry.'); return; }
       if (!validContact(channel, contact)) { err(channel === 'Email' ? 'Please enter a valid work email.' : 'Please enter a valid phone number.'); return; }
-      if (isSuppressedContact(contact)) { err('That contact was marked STOP on this device.'); return; }
-      inter = { id: uid('INT'), createdAt: now, source: 'connect_form_provider' + (reviewSource ? ':' + reviewSource : ''), leadType: 'provider', route: 'PARTNER', path: 'Provider / partner inquiry — onboarding review', propertyType: '—', role: 'Provider / partner', category: cat, location: area, units: '—', objective: want, timeline: '—', notes: notes, org: org, name: name, channel: channel, contact: contact, consent: true, consentText: CONSENT_PROVIDER, consentAt: now, slot: '', status: 'Partner inquiry', receiptId: uid('REQ'), humanRequested: false, transcript: 'Connect form (provider/partner): ' + org + ' · ' + cat + ' · ' + area + ' · ' + want };
+      inter = { id: uid('INT'), createdAt: now, source: 'connect_form_provider' + (reviewSource ? ':' + reviewSource : ''), leadType: 'provider', route: 'PARTNER', path: 'Provider / partner inquiry — onboarding review', propertyType: '—', role: 'Provider / partner', category: cat, location: area, units: '—', objective: want, timeline: '—', notes: notes, org: org, name: name, channel: channel, contact: contact, consent: true, consentText: CONSENT_PROVIDER, consentAt: now, slot: '', status: 'Partner inquiry', receiptId: uid('REQ'), humanRequested: false + ' · ' + want };
       showReviewNext('<h3>What happens next — provider / partner</h3><ul><li>Once you send the request, we can review your service, area, capacity and licensing.</li><li>No lead volume, pricing or partner terms are promised here — onboarding requires verified fit and written terms.</li><li>If there is a fit, a person will confirm next steps with you.</li></ul>');
 
 
@@ -2898,46 +2711,15 @@ function submitConnect(ev, kind) {
 
 
     }
-    state.interactions.unshift(inter);
-
-
     const box = $('reviewReceipt');
-    const mode = liveLeadMode();
-    const live = mode !== 'local';
-    if (box) box.innerHTML = '<div class="receipt-card"><strong>' + (live ? (mode === 'mailto' ? 'Email request draft ready. Not sent.' : 'Request ready — completing delivery to ONE ROOF…') : 'Request recorded — on-device draft') + '</strong><br>Reference: <code>' + esc(inter.receiptId) + '</code> · Status: <strong>' + esc(inter.status) + '</strong><br>Route: ' + esc(inter.route) + ' — ' + esc(inter.path) + '<br>' + (inter.org ? 'Organization: ' + esc(inter.org) + '<br>' : '') + 'Consent: yes — ' + esc(inter.channel) + ' · scoped to this inquiry<br>' + (live ? '<span id="reviewSendStatus">Preparing your request…</span><br>' : 'nothing sent<br>') + '<button type="button" class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="copyInteractionReceipt(\'' + esc(inter.id) + '\')">Copy confirmation</button></div>';
-    const form = ev.target; if (form && form.reset) form.reset();
-
-    if (mode === 'netlify') {
-      sendLiveLead({ lead_type: inter.leadType || kind, name: inter.name || '', organization: inter.org || '', role: inter.role || '', category: inter.office || inter.category || '', city_area: inter.location || '', units: inter.units || '', objective: inter.objective || '', timeline: inter.timeline || '', channel: inter.channel || '', contact: inter.contact || '', notes: inter.notes || '', consent_text: inter.consentText || '', source: inter.source || '', page_url: location.href }).then(res => {
-        const s = $('reviewSendStatus');
-        if (s) s.innerHTML = res.ok ? '<strong style="color:#166534">✓ Sent to ONE ROOF.</strong> We\'ll follow up using your selected method.' : '<strong style="color:#b42318">⚠ Could not send automatically.</strong> Please try again or use the guide chat.';
-        toast(res.ok ? 'Request sent to ONE ROOF.' : 'Could not send — please try again.');
-      });
-    } else if (mode === 'mailto') {
-      const link = mailtoForLead(inter);
-      const box2 = $('reviewReceipt');
-      if (box2) {
-        const rc = box2.querySelector('.receipt-card');
-        if (rc) {
-          rc.insertAdjacentHTML('beforeend', '<div style="margin-top:8px"><a class="btn btn-solid btn-sm" href="' + link.replace(/"/g, '&quot;') + '">Open / resend email request</a></div>');
-        }
-      }
-      const s = $('reviewSendStatus');
-      if (s) s.innerHTML = '<strong style="color:#166534">✓ Your email app is opening with this request ready to send to ONE ROOF.</strong> Press Send to deliver it. If it did not open, use the button below.';
-      toast('Opening your email app with your request…');
-      try { window.location.href = link; } catch (e) {}
-    } else {
-      toast('Request recorded locally — nothing sent.');
-    }
-  } catch (e) { err('Something went wrong: ' + String(e)); }
+    const link=mailtoForLead(inter);
+    lastDraftReceipt='ONE ROOF email draft prepared. Not sent. Reference: '+inter.receiptId;
+    if(box) box.innerHTML='<div class="receipt-card"><strong>Email draft ready. Not sent.</strong><br>Reference: '+esc(inter.receiptId)+'<br>Open your email app, review the request, and press Send to deliver it.<br><a class="btn btn-solid btn-sm" href="'+esc(link)+'">Open email draft</a> <button type="button" class="btn btn-ghost btn-sm" onclick="copyInteractionReceipt()">Copy confirmation</button></div>';
+    const form=ev.target; if(form&&form.reset) form.reset();
+    toast('Email draft prepared. Nothing was sent.');
+  } catch (e) { err('Something went wrong. Please try again.'); }
 }
 const ONE_ROOF_LEAD_EMAIL = 'sd6190304@gmail.com';
-function isLiveSite() { return !(location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1'); }
-function liveLeadMode() {
-  if (!isLiveSite()) return 'local';
-  if (/netlify/i.test(location.hostname)) return 'netlify';
-  return 'mailto';
-}
 function mailtoForLead(inter) {
   const subject = 'ONE ROOF request — ' + (inter.leadType || 'inquiry') + (inter.name ? ' — ' + inter.name : '');
   const lines = [
@@ -2958,15 +2740,6 @@ function mailtoForLead(inter) {
     'Source: ' + (inter.source || '')
   ];
   return 'mailto:' + ONE_ROOF_LEAD_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
-}
-function sendLiveLead(payload) {
-  if (!isLiveSite()) return Promise.resolve({ ok: true, local: true });
-  const body = new URLSearchParams();
-  body.set('form-name', 'lead-capture');
-  Object.keys(payload).forEach(k => body.set(k, payload[k] == null ? '' : String(payload[k])));
-  return fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() })
-    .then(r => ({ ok: r.ok, status: r.status }))
-    .catch(err => ({ ok: false, error: String(err) }));
 }
 function copyChecklist() {
   const items = Array.from(document.querySelectorAll('#ownerMagnet li')).map((li, i) => (i + 1) + '. ' + li.textContent).join('\n');
