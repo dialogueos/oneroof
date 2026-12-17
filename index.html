@@ -552,6 +552,8 @@ tr:last-child td{border-bottom:0}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;transition:none !important;animation:none !important}}
 @media print{.preview-bar,.site-header,.site-footer,.chat-launcher,.chat-overlay,.workspace,.modal-overlay,.toast{display:none !important}.page{display:none !important}body{background:#fff}}
 </style>
+<link rel="canonical" href="https://dialogueos.github.io/oneroof/">
+<meta property="og:url" content="https://dialogueos.github.io/oneroof/">
 </head>
 <body>
 <div class="preview-bar"><strong>PRIVATE PROTOTYPE • NOT PUBLISHED • SYNTHETIC DEMO DATA ONLY</strong> · No network calls · <button type="button" onclick="openGate()">Team Workspace</button></div>
@@ -1262,7 +1264,7 @@ tr:last-child td{border-bottom:0}
       <div class="section-head">
         <div class="eyebrow">ONE ROOF Guides</div>
         <h2>Practical property guides — for whatever you're weighing.</h2>
-        <p class="lede">Plain-English guides for homeowners, small apartment building owners, commercial-residential and mixed-use owners, home-service shoppers, the undecided, and provider partners. Every guide points to a useful next step — never a hard sell.</p>
+        <p class="lede">Plain-English guides for homeowners, small apartment building owners, commercial-residential and mixed-use owners, home-service shoppers, the undecided, and provider partners. Every guide points to a useful next step — never a hard sell. <a href="guides/">Open the web guide library.</a></p>
       </div>
       <div class="blog-tools">
         <input type="search" id="blogSearch" class="blog-search" placeholder="Search guides — solar, 25 units, selling a house, hardscape…" oninput="renderBlog()" aria-label="Search guides">
@@ -3040,7 +3042,7 @@ function submitConnect(ev, kind) {
     const box = $('reviewReceipt');
     const mode = liveLeadMode();
     const live = mode !== 'local';
-    if (box) box.innerHTML = '<div class="receipt-card"><strong>' + (live ? 'Request ready — completing delivery to ONE ROOF…' : 'Request recorded — local dry run') + '</strong><br>Reference: <code>' + esc(inter.receiptId) + '</code> · Status: <strong>' + esc(inter.status) + '</strong><br>Route: ' + esc(inter.route) + ' — ' + esc(inter.path) + '<br>' + (inter.org ? 'Organization: ' + esc(inter.org) + '<br>' : '') + 'Consent: yes — ' + esc(inter.channel) + ' · scoped to this inquiry<br>' + (live ? '<span id="reviewSendStatus">Preparing your request…</span><br>' : '<code>crm_write=false</code> · <code>marketing_enrollment=false</code> · nothing sent<br>') + '<button type="button" class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="copyInteractionReceipt(\'' + esc(inter.id) + '\')">Copy confirmation</button></div>';
+    if (box) box.innerHTML = '<div class="receipt-card"><strong>' + (live ? (mode === 'mailto' ? 'Email request draft ready. Not sent.' : 'Request ready — completing delivery to ONE ROOF…') : 'Request recorded — local dry run') + '</strong><br>Reference: <code>' + esc(inter.receiptId) + '</code> · Status: <strong>' + esc(inter.status) + '</strong><br>Route: ' + esc(inter.route) + ' — ' + esc(inter.path) + '<br>' + (inter.org ? 'Organization: ' + esc(inter.org) + '<br>' : '') + 'Consent: yes — ' + esc(inter.channel) + ' · scoped to this inquiry<br>' + (live ? '<span id="reviewSendStatus">Preparing your request…</span><br>' : '<code>crm_write=false</code> · <code>marketing_enrollment=false</code> · nothing sent<br>') + '<button type="button" class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="copyInteractionReceipt(\'' + esc(inter.id) + '\')">Copy confirmation</button></div>';
     const form = ev.target; if (form && form.reset) form.reset();
     if (!$('workspace').classList.contains('hidden')) renderWorkspace();
     if (mode === 'netlify') {
