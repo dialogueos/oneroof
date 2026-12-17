@@ -21,6 +21,9 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Validate public copy and preserved design
+        run: node content-automation/public-copy-qa.mjs
       - name: Test and check official sources
         run: node content-automation/run.mjs --dry-run
       - name: Stage due content only when explicitly enabled

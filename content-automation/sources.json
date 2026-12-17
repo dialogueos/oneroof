@@ -1,11 +1,11 @@
 {
   "doe-energy": {
-    "name": "U.S. Department of Energy, Why Energy Efficiency Matters",
-    "url": "https://www.energy.gov/energysaver/why-energy-efficiency-matters",
+    "name": "U.S. Department of Energy, Home Energy Checklist",
+    "url": "https://www.energy.gov/cmei/femp/home-energy-checklist",
     "markers": [
-      "energy evaluation",
       "energy audit",
-      "air leaks"
+      "air leaks",
+      "bills"
     ]
   },
   "epa-leaks": {

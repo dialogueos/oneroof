@@ -1,7 +1,7 @@
 const BASE='https://dialogueos.github.io/oneroof/';
 const NOTICE='If you choose to request contact through the current site, it prepares a draft in your email app. Review it and press Send yourself. Preparing a draft does not submit the request.';
 const ALLOWED = new Map([
- ['doe-energy','https://www.energy.gov/energysaver/why-energy-efficiency-matters'],
+ ['doe-energy','https://www.energy.gov/cmei/femp/home-energy-checklist'],
  ['epa-leaks','https://www.epa.gov/watersense/fix-leak-week'],
  ['epa-monitor','https://www.epa.gov/watersense/leak-detection-and-flow-monitoring-devices']
 ]);
