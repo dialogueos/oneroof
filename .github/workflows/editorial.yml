@@ -24,8 +24,14 @@ jobs:
           fetch-depth: 0
       - name: Validate public copy and preserved design
         run: node content-automation/public-copy-qa.mjs
+      - name: Run loopback Chromium smoke tests
+        run: python3 content-automation/browser-smoke.py
       - name: Test and check official sources
         run: node content-automation/run.mjs --dry-run
+      - name: Record public-safe heartbeat
+        run: |
+          echo "Editorial source and preview checks passed at $(date -u +%FT%TZ)." >> "$GITHUB_STEP_SUMMARY"
+          echo 'See Actions history for the last successful run. No live delivery is tested.' >> "$GITHUB_STEP_SUMMARY"
       - name: Stage due content only when explicitly enabled
         id: stage
         if: github.ref == 'refs/heads/main' && vars.ONE_ROOF_AUTO_PUBLISH == 'true'
