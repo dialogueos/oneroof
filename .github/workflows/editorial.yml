@@ -1,0 +1,80 @@
+name: ONE ROOF editorial source checks and optional Pages release
+on:
+  push:
+    branches: [content-automation-clean-review]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 12 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: one-roof-editorial
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      staged: ${{ steps.stage.outputs.staged }}
+    steps:
+      - name: Check out reviewed source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Validate public copy and preserved design
+        run: node content-automation/public-copy-qa.mjs
+      - name: Run loopback Chromium smoke tests
+        run: python3 content-automation/browser-smoke.py
+      - name: Test and check official sources
+        run: node content-automation/run.mjs --dry-run
+      - name: Reject unexpected public guide files
+        run: |
+          touch guides/.qa-unexpected
+          trap 'rm -f guides/.qa-unexpected' EXIT
+          if node content-automation/run.mjs --preview-build; then
+            echo 'ERROR: unexpected file was accepted'; exit 1
+          fi
+          test ! -d _preview_site
+      - name: Verify complete baseline artifact, even with no due content
+        run: node content-automation/run.mjs --preview-build
+      - name: Verify full pilot artifact
+        run: node content-automation/run.mjs --preview-all
+      - name: Record public-safe heartbeat
+        run: |
+          echo "Editorial source and preview checks passed at $(date -u +%FT%TZ)." >> "$GITHUB_STEP_SUMMARY"
+          echo 'See Actions history for the last successful run. No live delivery is tested.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Stage due content only when explicitly enabled
+        id: stage
+        if: github.ref == 'refs/heads/main' && vars.ONE_ROOF_AUTO_PUBLISH == 'true'
+        env:
+          ONE_ROOF_AUTO_PUBLISH: 'true'
+        run: |
+          node content-automation/run.mjs
+          if test -d _site; then
+            echo 'staged=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'staged=false' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Upload only static public site
+        if: steps.stage.outputs.staged == 'true'
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: _site
+          retention-days: 1
+  deploy:
+    if: github.ref == 'refs/heads/main' && vars.ONE_ROOF_AUTO_PUBLISH == 'true' && needs.verify.outputs.staged == 'true'
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy reviewed due site
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "home-energy-assessment-first",
+    "title": "Before you replace the AC, start with an energy assessment",
+    "description": "Know which part of the home is wasting energy before you spend money on equipment or upgrades.",
+    "category": "Home services",
+    "date": "2026-12-21",
+    "reviewStatus": "reviewed",
+    "source": "doe-energy",
+    "paragraphs": [
+      "If your home feels uncomfortable or the utility bill keeps climbing, make sure the problem is actually the equipment before you replace it. A home energy evaluation can help show where your house uses energy and where improvements might make sense.",
+      "Write down the rooms that feel too warm or too cold and pull your recent utility bills. Ask a qualified energy professional what they would inspect, what they would measure, and which improvements should come first. Air leaks and insulation belong in that discussion, rather than assuming a larger air conditioner is the answer.",
+      "Compare proposed work in the same order: the problem being solved, the cost, the expected benefit and the evidence behind that estimate. If the benefit is uncertain, take another measurement before approving the work."
+    ]
+  },
+  {
+    "slug": "water-bill-leak-check",
+    "title": "Water bill going up? Check for leaks before replacing fixtures",
+    "description": "A simple owner checklist for investigating unusual water use and planning the next step.",
+    "category": "Home services",
+    "date": "2026-12-28",
+    "reviewStatus": "reviewed",
+    "source": "epa-leaks",
+    "paragraphs": [
+      "An unexpected increase in water use is a reason to investigate rather than immediately replace appliances. Read your water meter during a quiet period when nobody is using water, then compare it with the next reading. Movement during that period may point to a leak.",
+      "Inspect visible fixtures and the areas around them without opening walls or attempting work you are not qualified to do. A toilet that runs between uses or a steadily dripping faucet gives you something concrete to investigate. Note the date, meter reading and where you noticed the problem.",
+      "Bring those observations to a qualified plumber if you cannot identify the source, if there is water damage, or if the problem keeps returning. That gives you a clearer basis to compare repair options rather than guessing from the bill alone."
+    ]
+  },
+  {
+    "slug": "multifamily-water-use-baseline",
+    "title": "Small apartment building owners: start a water-use baseline",
+    "description": "Track comparable billing periods and document issues before deciding whether to invest in leak monitoring.",
+    "category": "Commercial-residential",
+    "date": "2027-01-04",
+    "reviewStatus": "reviewed",
+    "source": "epa-monitor",
+    "paragraphs": [
+      "A leak can be harder to notice when several households share a water meter. Start by gathering the available water bills and meter readings for the building. Compare similar billing periods and note known changes in occupancy or maintenance rather than jumping straight to a diagnosis.",
+      "Ask your property manager or plumber which readings are available and what access is needed to identify a problem. Preserve tenant privacy and do not enter a unit without the required authorization. A leak monitoring device may help identify unusual water flow, but it does not replace investigation or proper repairs.",
+      "If you compare monitoring proposals, ask which pipes are covered, how alerts work, who will respond, and whether installation affects occupied units. Compare installation and ongoing service on the same basis. The objective is to make an informed operating decision, not to assume a guaranteed savings number."
+    ]
+  }
+]
