@@ -1,0 +1,31 @@
+name: ONE ROOF public source watches
+on:
+  push:
+    branches: [source-watches-review]
+  workflow_dispatch:
+  schedule:
+    - cron: '37 */6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: one-roof-source-watches
+  cancel-in-progress: false
+jobs:
+  topic-watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 content-automation/topic-watch.py --self-test
+      - run: python3 content-automation/topic-watch.py
+  opportunity-index-health:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 scripts/public_opportunity_index_monitor.py --self-test
+      - run: python3 scripts/public_opportunity_index_monitor.py
