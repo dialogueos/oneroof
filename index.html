@@ -860,7 +860,7 @@ tr:last-child td{border-bottom:0}
         <div class="card"><span class="tag">UNDECIDED</span><h3>Compare options first</h3><p>Not ready to decide? Run the sell-vs-renovate numbers, or talk it through and pick one useful next step that you choose.</p><div class="card-cta"><button type="button" class="btn btn-ghost btn-sm" onclick="go('planner')">Open planner</button><button type="button" class="btn btn-solid btn-sm" onclick="openChat('undecided')">Talk it through</button></div></div>
         <div class="card"><span class="tag">STOP</span><h3>Just checking us out?</h3><p>That's fine too. You can read, use the tools, and leave without sharing a single contact detail. Say STOP to close the guide. Reply STOP directly to end an existing conversation.</p><div class="card-cta"><button type="button" class="btn btn-ghost btn-sm" onclick="go('trust')">Read Trust &amp; Safety</button></div></div>
       </div>
-      <div class="note" style="margin-top:14px"><strong>No pressure, no surprises:</strong> contact details are optional unless you request a reply or appointment. Consent is unchecked by default and scoped only to your selected method and this property inquiry. No automatic marketing enrollment.</div>
+      <div class="note" style="margin-top:14px"><strong>No pressure, no surprises:</strong> contact details are optional unless you request a reply . Consent is unchecked by default and scoped only to your selected method and this property inquiry. No automatic marketing enrollment.</div>
     </div>
   </section>
 
@@ -1164,7 +1164,7 @@ tr:last-child td{border-bottom:0}
       </div>
       <div class="grid grid-2">
         <div class="card"><h3>Who we are — and who we aren't</h3><ul class="list-check"><li>ONE ROOF is a property opportunity business, not a law firm, CPA, lender, or licensed broker/contractor.</li><li>If a licensed partner or vetted provider is involved, we tell you who they are and what they do before anything is agreed.</li><li>We do not claim services, markets or provider capacity that aren't verified.</li></ul></div>
-        <div class="card"><h3>You stay in control</h3><ul class="list-check"><li>Contact details are optional unless you ask for a reply or appointment.</li><li>Consent is unchecked by default and scoped only to the contact method and property inquiry you choose.</li><li>You can edit your answers, contact us directly, or say STOP to end the on-device guide. Reply STOP directly to stop an existing conversation.</li></ul></div>
+        <div class="card"><h3>You stay in control</h3><ul class="list-check"><li>Contact details are optional unless you ask for a reply .</li><li>Consent is unchecked by default and scoped only to the contact method and property inquiry you choose.</li><li>You can edit your answers, contact us directly, or say STOP to end the on-device guide. Reply STOP directly to stop an existing conversation.</li></ul></div>
         <div class="card"><h3>Your information</h3><ul class="list-check"><li>We ask only for what's needed to understand your property inquiry.</li><li>No automatic marketing enrollment. No selling your data. No sharing with multiple providers without your permission.</li><li>The guide keeps answers on this device. Get Started prepares an email draft; it is not sent until you press Send in your email app. <em>Full privacy notice and terms will be posted as the site develops.</em></li></ul></div>
         <div class="card"><h3>Plain dealing</h3><ul class="list-check"><li>No fake urgency, fake testimonials or guaranteed outcomes.</li><li>Calculators are estimates only — not appraisals, offers or advice.</li><li>If we can't help or it isn't a fit, we'll say so and close politely.</li><li>Questions or a concern? Use Get Started to prepare an email request or text ONE ROOF directly.</li></ul></div>
       </div>
@@ -1194,7 +1194,7 @@ tr:last-child td{border-bottom:0}
       <div class="section-head">
         <div class="eyebrow">For partners &amp; providers</div>
         <h2>Good work starts with a qualified, willing owner.</h2>
-        <p class="lede">ONE ROOF qualifies owner opportunities, confirms permission, and routes appointments one partner at a time. We do not scatter one owner's information across multiple providers or send unqualified traffic.</p>
+        <p class="lede">ONE ROOF qualifies owner opportunities, confirms permission, and helps connect owners with suitable providers when appropriate. We do not scatter one owner's information across multiple providers or send unqualified traffic.</p>
       </div>
       <div class="grid grid-2">
         <div class="card"><h3>What a ONE ROOF handoff looks like</h3><ul class="list-check"><li>Owner-stated objective and permission confirmed</li><li>Property basics and timing captured</li><li>One capable provider at a time; capacity and service area verified first</li><li>Written terms and licensing review before any live referral or fee</li><li>Collected fees and outcomes tracked honestly</li></ul></div>
@@ -1578,7 +1578,7 @@ let chat = null;
 function newChatState() {
   return {
     step: 'goal', finished: false, humanRequested: false,
-    data: { goal: '', propertyType: '', role: '', location: '', units: '', objective: '', timeline: '', notes: '', name: '', channel: '', contact: '', consent: false, slot: '', route: '', path: '', org: '' },
+    data: { goal: '', propertyType: '', role: '', location: '', units: '', objective: '', timeline: '', notes: '' },
     messages: [], lastReceiptText: ''
   };
 }
@@ -1662,30 +1662,14 @@ function askNotes() {
   pushBot('Anything important about the property or your goals? Keep personal contact details out of the guide, or skip.');
   renderChat();
 }
-function computeRoute() {
-  const d = chat.data;
-  if (d.goal === 'partner') { d.route = 'PARTNER'; d.path = 'Partner inquiry — internal review'; return; }
-  if (d.goal.indexOf('Sell') === 0) {
-    d.route = 'SELL';
-    if (/list/i.test(d.objective)) d.path = 'LICENSED / PARTNER ROUTE (role check required)';
-    else if (/compare/i.test(d.objective)) d.path = 'UNDECIDED — options review';
-    else d.path = 'OWNED / CLOSE (eligibility review)';
-  } else if (d.goal.indexOf('Stay') === 0) {
-    d.route = 'STAY'; d.path = 'PARTNER / REFERRAL (provider capacity check required)';
-  } else { d.route = 'UNDECIDED'; d.path = 'One useful next step — owner chooses'; }
-}
 function askNextStep() {
-  computeRoute();
+  const d = chat.data;
   chat.step = 'nextstep';
-  pushBot('Thanks — here\'s where we are:\n\nRoute: ' + chat.data.route + '\n' + routeSentence(chat.data.route, chat.data.objective) + '\n\nHow would you like to proceed?');
+  const explanation = d.goal.indexOf('Sell') === 0 ? 'We can help you explore options for selling your property, including a sale review or a licensed partner when appropriate.' :
+    d.goal.indexOf('Stay') === 0 ? 'We can help you compare improvements, and discuss available services if a provider is verified.' :
+    'We can help you compare your property options without pressure.';
+  pushBot('Thanks. '+explanation+' How would you like to proceed?');
   renderChat();
-}
-function routeSentence(route, objective) {
-  if (route === 'SELL') return 'We can look at a sale path (principal review or an authorized licensed partner route — eligibility and licensing checked first).';
-  if (route === 'STAY') return 'We can look at the improvement you asked about, and only introduce a provider if capacity and terms are verified.';
-  if (route === 'UNDECIDED') return 'No pressure to decide — we can pick one useful next step that you choose.';
-  if (route === 'PARTNER') return 'We\'ll route partner inquiries for internal review.';
-  return 'Closed politely and suppressed — no follow-up.';
 }
 function chatQuickOptions() {
   switch (chat.step) {
@@ -2449,7 +2433,7 @@ const BLOG_POSTS = [
       "Some work legally must be done by a licensed professional. ONE ROOF is not a law firm, CPA, lender, licensed real estate broker or licensed contractor. When a licensed service is required, a licensed partner performs that role.",
       "Our job is to understand your property and objective, help you see the options clearly, and make a clean handoff when a partner is the right next step. We tell you who is doing what and how ONE ROOF may be paid before you agree to anything.",
       "We do not scatter your information to multiple providers. Provider introductions happen only when capacity and terms are verified, and we do not promise prices, buyers or outcomes we cannot stand behind.",
-      "If a provider relationship would involve a referral or appointment fee, it is disclosed and governed by written partner terms and applicable licensing rules before any live activity."
+      "If a provider relationship would involve a referral  fee, it is disclosed and governed by written partner terms and applicable licensing rules before any live activity."
     ],
     cta: [{ label: "Read Trust & Safety", action: "go:trust" }, { label: "Ask a question", action: "chat" }]
   },
@@ -2624,9 +2608,8 @@ function scrollToRoom(room) {
 const CONSENT_PROVIDER = 'I’m asking ONE ROOF to contact me by my selected method about my provider / partner inquiry.';
 
 
-let reviewSource = '';
 function reviewTab(tab) {
-  reviewSource = ''; lastDraftReceipt = '';
+  lastDraftReceipt = '';
   ['rform-owner','rform-provider'].forEach(id=>{const f=$(id); if(f)f.reset();});
   ['roConsent','rpConsent'].forEach(id=>{const c=$(id);if(c)c.checked=false;});
   ['roError','rpError'].forEach(id=>{const e=$(id);if(e)e.textContent='';});
@@ -2642,7 +2625,6 @@ function reviewTab(tab) {
 function openConnect(tab, prefill) {
   tab = tab === 'provider' ? 'provider' : 'owner'; prefill = prefill || {};
   go('review'); reviewTab(tab);
-  reviewSource = prefill.source || '';
   const set = (id, val) => { const el = $(id); if (el && val !== undefined && val !== null && val !== '') el.value = val; };
   if (tab === 'owner') { set('roType', prefill.type); set('roRole', prefill.role); set('roGoal', prefill.goal); set('roCity', prefill.city); set('roUnits', prefill.units); set('roTimeline', prefill.timeline); }
   else if (tab === 'provider') { set('rpCategory', prefill.category); set('rpArea', prefill.area); set('rpWant', prefill.want); }
@@ -2676,12 +2658,7 @@ function submitConnect(ev, kind) {
       if (!role || !type || !city || !goal || !timeline || !channel || !contact) { err('Please complete the required fields (*).'); return; }
       if (!consent) { err('Please tick the consent box — or use the guide chat without sharing contact details.'); return; }
       if (!validContact(channel, contact)) { err(channel === 'Email' ? 'Please enter a valid email address.' : 'Please enter a valid phone number.'); return; }
-      let route = 'SELL', path = 'OWNED / CLOSE (eligibility review)';
-      if (/Hardscape|Solar|Renovation|Lower operating|Raise value/i.test(goal)) { route = 'STAY'; path = 'PARTNER / REFERRAL (provider capacity check required)'; }
-      else if (/Not sure/i.test(goal)) { route = 'UNDECIDED'; path = 'One useful next step — owner chooses'; }
-      else if (/Compare sell/i.test(goal)) { path = 'UNDECIDED — options review'; }
-      else if (/List with/i.test(goal)) { path = 'LICENSED / PARTNER ROUTE (role check required)'; }
-      inter = { id: uid('INT'), createdAt: now, source: 'connect_form_owner' + (reviewSource ? ':' + reviewSource : ''), leadType: 'owner', route: route, path: path, propertyType: type, role: role, location: city, units: units, objective: goal, timeline: timeline, notes: notes, name: name, channel: channel, contact: contact, consent: true, consentText: CONSENT_TEXT, consentAt: now, slot: '', status: 'Reply requested', receiptId: uid('REQ'), humanRequested: false };
+      inter = { propertyType:type, role:role, location:city, units:units, objective:goal, timeline:timeline, notes:notes, name:name, channel:channel, contact:contact, consentText:CONSENT_TEXT, receiptId:uid('REQ') };
       showReviewNext('<h3>What happens next — owner / service request</h3><ul><li>Once you send the request, a person can review your property basics and goal.</li><li>If a next step fits, we confirm the details with you first — no surprise handoffs.</li><li>If a licensed partner or provider is involved, we tell you who and why before anything is shared.</li><li>You can reply STOP at any time. No automatic marketing enrollment.</li></ul>');
       const mag = $('ownerMagnet'); if (mag) mag.classList.remove('hidden');
     } else if (kind === 'provider') {
@@ -2690,7 +2667,7 @@ function submitConnect(ev, kind) {
       if (!org || !name || !cat || !area || !want || !channel || !contact) { err('Please complete the required fields (*).'); return; }
       if (!consent) { err('Please tick the consent box to send your partner inquiry.'); return; }
       if (!validContact(channel, contact)) { err(channel === 'Email' ? 'Please enter a valid work email.' : 'Please enter a valid phone number.'); return; }
-      inter = { id: uid('INT'), createdAt: now, source: 'connect_form_provider' + (reviewSource ? ':' + reviewSource : ''), leadType: 'provider', route: 'PARTNER', path: 'Provider / partner inquiry — onboarding review', propertyType: '—', role: 'Provider / partner', category: cat, location: area, units: '—', objective: want, timeline: '—', notes: notes, org: org, name: name, channel: channel, contact: contact, consent: true, consentText: CONSENT_PROVIDER, consentAt: now, slot: '', status: 'Partner inquiry', receiptId: uid('REQ'), humanRequested: false + ' · ' + want };
+      inter = { category:cat, location:area, objective:want, notes:notes, org:org, name:name, channel:channel, contact:contact, consentText:CONSENT_PROVIDER, receiptId:uid('REQ') };
       showReviewNext('<h3>What happens next — provider / partner</h3><ul><li>Once you send the request, we can review your service, area, capacity and licensing.</li><li>No lead volume, pricing or partner terms are promised here — onboarding requires verified fit and written terms.</li><li>If there is a fit, a person will confirm next steps with you.</li></ul>');
 
 
@@ -2721,25 +2698,9 @@ function submitConnect(ev, kind) {
 }
 const ONE_ROOF_LEAD_EMAIL = 'sd6190304@gmail.com';
 function mailtoForLead(inter) {
-  const subject = 'ONE ROOF request — ' + (inter.leadType || 'inquiry') + (inter.name ? ' — ' + inter.name : '');
-  const lines = [
-    'New ONE ROOF website request',
-    'Type: ' + (inter.leadType || ''),
-    'Name: ' + (inter.name || ''),
-    'Organization: ' + (inter.org || ''),
-    'Route: ' + (inter.route || '') + ' — ' + (inter.path || ''),
-    'Property / area: ' + (inter.location || ''),
-    'Units: ' + (inter.units || ''),
-    'Goal / inquiry: ' + (inter.objective || ''),
-    'Timeline: ' + (inter.timeline || ''),
-    'Reply method: ' + (inter.channel || ''),
-    'Contact: ' + (inter.contact || ''),
-    'Notes: ' + (inter.notes || ''),
-    'Consent: ' + (inter.consentText || ''),
-    'Reference: ' + (inter.receiptId || ''),
-    'Source: ' + (inter.source || '')
-  ];
-  return 'mailto:' + ONE_ROOF_LEAD_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+  const fields = [['Name', inter.name], ['Organization', inter.org], ['Property type', inter.propertyType], ['Your role', inter.role], ['Property / service area', inter.location], ['Units', inter.units], ['Service category', inter.category], ['Goal or inquiry', inter.objective], ['Timing', inter.timeline], ['Preferred reply method', inter.channel], ['Contact', inter.contact], ['Notes', inter.notes], ['Consent', inter.consentText], ['Reference', inter.receiptId]];
+  const lines = ['Hello ONE ROOF, I would like to discuss the following request:', ...fields.filter(([label,value]) => value && value !== '—').map(([label,value])=>label+': '+value)];
+  return 'mailto:' + ONE_ROOF_LEAD_EMAIL + '?subject=' + encodeURIComponent('ONE ROOF inquiry') + '&body=' + encodeURIComponent(lines.join('\n'));
 }
 function copyChecklist() {
   const items = Array.from(document.querySelectorAll('#ownerMagnet li')).map((li, i) => (i + 1) + '. ' + li.textContent).join('\n');
