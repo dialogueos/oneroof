@@ -1,0 +1,29 @@
+{
+  "doe-energy": {
+    "name": "U.S. Department of Energy, Why Energy Efficiency Matters",
+    "url": "https://www.energy.gov/energysaver/why-energy-efficiency-matters",
+    "markers": [
+      "energy evaluation",
+      "energy audit",
+      "air leaks"
+    ]
+  },
+  "epa-leaks": {
+    "name": "U.S. Environmental Protection Agency, Fix a Leak Week",
+    "url": "https://www.epa.gov/watersense/fix-leak-week",
+    "markers": [
+      "water meter",
+      "toilet",
+      "leak"
+    ]
+  },
+  "epa-monitor": {
+    "name": "U.S. Environmental Protection Agency, Leak Detection and Flow Monitoring Devices",
+    "url": "https://www.epa.gov/watersense/leak-detection-and-flow-monitoring-devices",
+    "markers": [
+      "leak detection",
+      "flow monitoring",
+      "water"
+    ]
+  }
+}
